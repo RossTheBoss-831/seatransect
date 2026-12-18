@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SeaTransect</title>
+<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
+<meta name="description" content="An offline GPS logger and waypoint guide for boaters, paddlers, marine scientists and engineers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c2e);--ink:light-dark(#0b2438,#e6f1f8);--soft:light-dark(#3f5a6b,#a9c3d3);--rule:light-dark(#c9dae4,#23445c);--link:light-dark(#0b5a85,#8ccbf0);--sea:#1d7dab;--deep:#0b2b47;--track:#ff9838}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--track);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul,dl{margin:0}
+h1{font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.hero{position:relative;background:linear-gradient(#0b2b47,#176a93);color:#f6fbfe;overflow:hidden}
+.hero nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
+.hero nav b{font-size:19px;margin-right:auto}
+.hero nav a{color:#f6fbfe;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.hero nav a:hover{text-decoration:underline}
+.hero .copy{position:relative;z-index:1;max-width:1160px;margin:auto;padding:clamp(20px,5vw,64px) 0 0;width:min(1160px,90vw)}
+.hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px;color:#d9ecf6}
+.hero .when{font-size:17px;font-weight:600;color:#fff;margin-top:22px}
+.hero svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-20px}
+.sea{background:var(--sea);background:#15618a;color:#fff}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:34px}
+figure{margin:0}
+.shots img{border-radius:clamp(10px,2vw,24px);border:clamp(3px,.7vw,8px) solid #071a2a;width:100%}
+figcaption{margin-top:12px;font-size:16px;line-height:1.4}
+.note{margin-top:22px;font-size:15px;color:#d9ecf6}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 44px;margin-top:32px}
+.do p{margin-top:8px;color:var(--soft)}
+.deep{background:var(--deep);color:#f6fbfe}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 64px;align-items:center}
+.deep p{color:#d9ecf6;max-width:60ch}.deep p+p{margin-top:14px}.deep h2+p{margin-top:16px}.deep a{color:#8ccbf0}
+.deep img{border-radius:12px;width:100%}
+.policy{max-width:70ch}
+.policy>*+*{margin-top:14px}.policy h3{margin-top:32px}
+.policy ul{padding-left:1.2em}.policy li+li{margin-top:10px}
+footer{background:var(--deep);color:#d9ecf6;border-top:6px solid var(--track);font-size:15px}
+footer a{color:#8ccbf0}footer p+p{margin-top:10px}
+@media(max-width:560px){.shots{grid-template-columns:1fr;max-width:300px;margin-inline:auto}.hero nav b{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav><b>SeaTransect</b><a href="#features">Who it is for</a><a href="#charts">Charts</a><a href="#privacy">Privacy</a></nav>
+<div class="copy">
+<h1>Log your track on the water, far from any signal</h1>
+<p>SeaTransect is an offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.</p>
+<p class="when">For Android 10 and later. Coming to Google Play.</p>
+</div>
+<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
+<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="1010" cy="250" r="230"/><ellipse cx="1010" cy="250" rx="120" ry="230"/><path d="M1010 20V480M780 250H1240M811 135H1209M811 365H1209"/></g>
+<path d="M0 372C130 345 270 345 400 372S670 399 800 372 1070 345 1200 372 1470 399 1600 372V560H0Z" fill="#1b6f9a"/>
+<path transform="translate(740 -16) scale(.53)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
+<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420V560H0Z" fill="url(#w)"/>
+<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420" fill="none" stroke="#ff9838" stroke-width="14"/>
+<g fill="#ff9838" stroke="#f6fbfe" stroke-width="6"><circle cx="200" cy="420" r="18"/><circle cx="600" cy="420" r="18"/><circle cx="800" cy="420" r="18"/><circle cx="1200" cy="420" r="18"/><circle cx="1400" cy="420" r="18"/></g>
+</svg>
+</header>
+
+<main>
+<section class="band sea"><div class="in">
+<h2>Open it, and recording starts</h2>
+<div class="shots">
+<figure><img src="logging.jpg" alt="Main screen with a nautical chart, the vessel's track, position, speed and a green On effort button" width="720" height="1280"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Prefer to start each survey yourself? Turn automatic recording off.</figcaption></figure>
+<figure><img src="past-track.jpg" alt="A past survey track drawn in purple beside the current one in orange" width="720" height="1280"><figcaption>Show a past track on the map, or follow the same line again.</figcaption></figure>
+<figure><img src="surveys.jpg" alt="List of saved surveys with favorites at the top" width="720" height="1280"><figcaption>Rename your tracks, star the ones you need, and export them all at once.</figcaption></figure>
+</div>
+<p class="note">The screenshots show a simulated vessel.</p>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+<h2>For finding your way, and for the record</h2>
+<div class="do">
+<div><h3>Kayaks, boats and other watercraft</h3><p>Type a position or import waypoints and tracks. See bearing, distance, time to go and how far you are off the line, in knots and nautical miles.</p></div>
+<div><h3>Marine science and engineering</h3><p>One switch marks on and off effort for wildlife transects and other line surveys. Off-effort track is kept but left out of effort totals, and GPS gaps are never counted.</p></div>
+<div><h3>Long days on the water</h3><p>Logs a position every 1 to 120 seconds with the screen off, and alerts you if positions stop being saved.</p></div>
+<div><h3>Data ready to use</h3><p>Exports CSV, GPX and GeoJSON with UTC times for chartplotters, spreadsheets and GIS, plus a summary of time and distance.</p></div>
+<div><h3>Back to your position in one tap</h3><p>Pan away to look ahead or plan a route, then tap My position and the map follows your vessel again.</p></div>
+<div><h3>Closes when you close it</h3><p>Press Home or lock the screen and the survey keeps recording. Swipe SeaTransect away from your recent apps and it saves the survey and stops completely, so nothing runs unseen.</p></div>
+<div><h3>Your choice of GPS</h3><p>Use the device's own GPS, or a Bluetooth receiver that sends NMEA text.</p></div>
+<div><h3>GPS for an iPad</h3><p>An Android phone can send its position over Bluetooth to SeaTransect on an iPad without GPS. The iPad version is still in testing.</p></div>
+</div>
+</div></section>
+
+<section class="band deep" id="charts"><div class="in split">
+<div>
+<h2>Charts that work without a connection</h2>
+<p>A world coastline and depth map is built in. Before you leave, save NOAA charts for US waters and GEBCO bathymetry for anywhere, with ready-made areas for Colombia, the Antarctic Peninsula and the Ross Sea. Around Palmer Station, Antarctica, a detailed coastline and depths are built in, with no download needed. You can also import your own MBTiles charts.</p>
+<p><strong>SeaTransect is an aid, not a certified chart system or your only means of navigation.</strong> Keep official charts aboard and a proper lookout. GEBCO bathymetry must not be used for navigation, and routes take no account of land, depth or hazards.</p>
+</div>
+<img src="tablet.jpg" alt="SeaTransect on a tablet, with a NOAA chart of the Golden Gate and the vessel's track" width="1440" height="900">
+</div></section>
+
+<section class="band" id="privacy"><div class="in"><div class="policy">
+<h2>Privacy policy</h2>
+<p>Last updated: 18 December 2026. This policy covers the SeaTransect app for Android (org.seatransect.app). It is made by the developer named on the app's Google Play page. Contact: <a href="mailto:LogOfCortez@outlook.com">LogOfCortez@outlook.com</a>.</p>
+<p><strong>In short:</strong> your surveys and positions stay on your device unless you choose to send them. SeaTransect has no accounts, advertising or analytics. We receive no data from the app and sell none.</p>
+<h3>What the app uses on your device</h3>
+<ul>
+<li><strong>Precise location</strong>, to record the track of a survey, show your position and guide you to waypoints. While a survey is recording or sharing is on, this continues with the app in the background or the screen off. A notification shows this if you allow notifications. Swiping the app away from your recent apps ends the survey and stops all location use.</li>
+<li><strong>Bluetooth</strong>, to connect to a GPS receiver you choose, or to share positions with an iPad if you turn that on.</li>
+<li><strong>What you type</strong>: survey, vessel and observer names, notes, waypoints and a default email address for exports.</li>
+</ul>
+<h3>When data leaves your device</h3>
+<ul>
+<li><strong>Charts.</strong> While online, the app asks two public map services for the area shown on the map, which is often where you are. They are the General Bathymetric Chart of the Oceans (GEBCO) and the US National Oceanic and Atmospheric Administration (NOAA). Each request contains the map area and the app's name. As with any website, the service also sees your internet address. The requests are encrypted and contain no name, account or survey. How long those services keep them is up to them. You can stop this by turning off "Download charts while viewing" under Charts. Saving an area for offline use also asks them for that area.</li>
+<li><strong>Exports.</strong> When you export a survey, the file goes to the app or person you choose.</li>
+<li><strong>Share GPS with iPad.</strong> While you have this on, positions go over Bluetooth to a nearby device that you paired. It is off until you turn it on.</li>
+<li><strong>Android backup.</strong> If backup is on in your Android settings, Google keeps a copy of your surveys, routes and settings in your own Google account, under Google's terms.</li>
+</ul>
+<h3>Keeping and deleting data</h3>
+<p>Surveys stay on the device until you delete them. Delete one under Surveys, or delete everything on the device by uninstalling the app. Copies in your Android backup are managed in your Google account, and exported files are wherever you sent them. We hold no copy, so there is nothing for us to delete.</p>
+<h3>Security</h3>
+<p>Surveys are kept in the app's private storage, which other apps cannot read. Receiving shared positions over Bluetooth requires pairing.</p>
+<h3>Children</h3>
+<p>SeaTransect is made for adults and is not directed at children.</p>
+<h3>Changes and questions</h3>
+<p>If this policy changes, the new version will be posted here with a new date. For questions, write to <a href="mailto:LogOfCortez@outlook.com">LogOfCortez@outlook.com</a>.</p>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="in">
+<p>SeaTransect is independent. It does not represent, and is not affiliated with, any government agency.</p>
+<p>US charts: <a href="https://nauticalcharts.noaa.gov">NOAA Office of Coast Survey</a>. Bathymetry: imagery reproduced from the GEBCO Grid, <a href="https://www.gebco.net">GEBCO Compilation Group</a>. Built-in map: made with <a href="https://www.naturalearthdata.com">Natural Earth</a>. Near Palmer Station: coastline from the <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a> (CC BY 4.0), and depths from the <a href="https://www.gmrt.org">GMRT Synthesis</a>, Ryan et al. 2009 (CC BY 4.0).</p>
+</div></footer>
+</body>
+</html>
