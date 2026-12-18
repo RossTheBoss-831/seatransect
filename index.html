@@ -6,6 +6,8 @@
 <meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
 <meta name="description" content="An offline GPS logger and waypoint guide for boaters, paddlers, marine scientists and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2b47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%230b2b47'/%3E%3Cpath transform='translate(102 70) scale(.8)' fill='%23fff' d='M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c2e);--ink:light-dark(#0b2438,#e6f1f8);--soft:light-dark(#3f5a6b,#a9c3d3);--rule:light-dark(#c9dae4,#23445c);--link:light-dark(#0b5a85,#8ccbf0);--sea:#1d7dab;--deep:#0b2b47;--track:#ff9838}
@@ -13,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 a:focus-visible{outline:3px solid var(--track);outline-offset:3px;border-radius:4px}
 h1,h2,h3,p,ul,dl{margin:0}
@@ -30,7 +32,7 @@ h3{font-size:20px;line-height:1.25;font-weight:800}
 .hero .copy{position:relative;z-index:1;max-width:1160px;margin:auto;padding:clamp(20px,5vw,64px) 0 0;width:min(1160px,90vw)}
 .hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px;color:#d9ecf6}
 .hero .when{font-size:17px;font-weight:600;color:#fff;margin-top:22px}
-.hero svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-20px}
+.hero svg{display:block;width:100%;height:auto;aspect-ratio:1600/330;min-height:170px;margin-top:-10px}
 .sea{background:var(--sea);background:#15618a;color:#fff}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:34px}
 figure{margin:0}
@@ -59,12 +61,12 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p>SeaTransect is an offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.</p>
 <p class="when">For Android 10 and later. Coming to Google Play.</p>
 </div>
-<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
-<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
+<svg viewBox="0 170 1600 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="500"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
 <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
-<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="1010" cy="250" r="230"/><ellipse cx="1010" cy="250" rx="120" ry="230"/><path d="M1010 20V480M780 250H1240M811 135H1209M811 365H1209"/></g>
+<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="960" cy="330" r="140"/><ellipse cx="960" cy="330" rx="72" ry="140"/><path d="M960 190V470M820 330H1100M839 260H1081M839 400H1081"/></g>
 <path d="M0 372C130 345 270 345 400 372S670 399 800 372 1070 345 1200 372 1470 399 1600 372V560H0Z" fill="#1b6f9a"/>
-<path transform="translate(740 -16) scale(.53)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
+<path transform="translate(755 118) scale(.4)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
 <path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420V560H0Z" fill="url(#w)"/>
 <path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420" fill="none" stroke="#ff9838" stroke-width="14"/>
 <g fill="#ff9838" stroke="#f6fbfe" stroke-width="6"><circle cx="200" cy="420" r="18"/><circle cx="600" cy="420" r="18"/><circle cx="800" cy="420" r="18"/><circle cx="1200" cy="420" r="18"/><circle cx="1400" cy="420" r="18"/></g>
