@@ -32,6 +32,8 @@ h3{font-size:20px;line-height:1.25;font-weight:800}
 .hero .copy{position:relative;z-index:1;max-width:1160px;margin:auto;padding:clamp(20px,5vw,64px) 0 0;width:min(1160px,90vw)}
 .hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px;color:#d9ecf6}
 .hero .when{font-size:17px;font-weight:600;color:#fff;margin-top:22px}
+.hero .promise{color:#fff;font-weight:600}.hero .promise a{color:#fff}
+.sea .do p{color:#e4f1f8}.sea .more{margin-top:34px;max-width:68ch}.sea a{color:#fff}
 .hero svg{display:block;width:100%;height:auto;aspect-ratio:1600/330;min-height:170px;margin-top:-10px}
 .sea{background:var(--sea);background:#15618a;color:#fff}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:34px}
@@ -61,10 +63,11 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 </head>
 <body>
 <header class="hero">
-<nav><b>SeaTransect</b><a href="#features">Who it is for</a><a href="#charts">Charts</a><a href="#surveys">Surveys</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
+<nav><b>SeaTransect</b><a href="#features">Who it is for</a><a href="#charts">Charts</a><a href="#surveys">Surveys</a><a href="#your-data">Your data</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
 <div class="copy">
 <h1>Log your track on the water, far from any signal</h1>
 <p>SeaTransect is an offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.</p>
+<p class="promise">We collect none of your data. <a href="#your-data">See how that works</a></p>
 <p class="when">For Android 10 and later. Coming to Google Play.</p>
 </div>
 <svg viewBox="0 170 1600 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
@@ -133,6 +136,16 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <figure><img src="surveys.jpg" alt="List of saved surveys with favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys, with favorites first.</figcaption></figure>
 <figure><img src="statistics.jpg" alt="Statistics of one survey: 3.98 nautical miles in 20 minutes 10 seconds, average speed 11.8 knots, top speed 13.2 knots" width="720" height="1441" loading="lazy"><figcaption>Statistics for one transect.</figcaption></figure>
 </div>
+</div></section>
+
+<section class="band sea" id="your-data"><div class="in">
+<h2>We collect none of your data</h2>
+<div class="do">
+<div><h3>Nothing is sent to us</h3><p>We run no server for the app, so your tracks, positions and notes never reach us. We have nothing to sell, share or lose.</p></div>
+<div><h3>No accounts, ads or analytics</h3><p>There is nothing to sign up for, and the app holds no advertising or usage tracking.</p></div>
+<div><h3>Your surveys are kept on your device</h3><p>They sit in the app's private storage, which other apps cannot read. You decide what to export, and to whom.</p></div>
+</div>
+<p class="more"><strong>What can leave your device:</strong> while online, the app asks NOAA and GEBCO for charts of the area on your map, and you can turn that off. Exports go where you send them. Sharing GPS with an iPad is off until you turn it on. If Android backup is on, Google keeps a copy in your own account. The <a href="#privacy">privacy policy</a> has the details.</p>
 </div></section>
 
 <section class="band" id="privacy"><div class="in"><div class="policy">
