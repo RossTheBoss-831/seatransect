@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>SeaTransect</title>
-<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
-<meta name="description" content="An offline GPS logger and waypoint guide for boaters, paddlers, marine scientists and engineers.">
+<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
+<meta name="description" content="An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2b47">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%230b2b47'/%3E%3Cpath transform='translate(102 70) scale(.8)' fill='%23fff' d='M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z'/%3E%3C/svg%3E">
@@ -63,7 +63,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 </head>
 <body>
 <header class="hero">
-<nav><b>SeaTransect</b><a href="#features">Who it is for</a><a href="#charts">Charts</a><a href="#surveys">Surveys</a><a href="#your-data">Your data</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
+<nav><b>SeaTransect</b><a href="#features">Features</a><a href="#charts">Charts</a><a href="#planning">Planning</a><a href="#alarms">Alarms</a><a href="#surveys">Surveys</a><a href="#your-data">Your data</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
 <div class="copy">
 <h1>Log your track on the water, far from any signal</h1>
 <p>SeaTransect is an offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.</p>
@@ -88,41 +88,68 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p class="lead">Prefer to start each survey yourself? Turn automatic recording off.</p>
 <div class="shots">
 <figure><img src="logging.jpg" alt="Main screen with a NOAA chart of San Francisco Bay, a curved survey track in orange with two waypoint flags, Drifter 1 out and Harbor porpoise, the vessel arrow pointing along its course, and a green On effort button" width="720" height="1441"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Tap the flag to mark a sighting or a station where you are.</figcaption></figure>
-<figure><img src="navigate.jpg" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. A card at the top gives bearing 049 degrees, 0.15 nautical miles, 2 minutes, and says the line is 47 metres to the left" width="720" height="1441"><figcaption>Follow a route. The card gives bearing, distance, time to go and which way the line is.</figcaption></figure>
+<figure><img src="navigate.jpg" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. A card at the top gives bearing 049 degrees, 0.15 nautical miles, 2 minutes, says the line is 47 meters to the left, and gives 0.82 nautical miles left for the trip with arrival at 12:45 PST" width="720" height="1441"><figcaption>Follow a route. The card gives bearing, distance, time to go, which way the line is, and when the trip ends.</figcaption></figure>
 <figure><img src="past-track.jpg" alt="A past transect drawn in purple beside the current one in orange, with a My position button to return to the vessel" width="720" height="1441"><figcaption>Show a past track on the map, or follow the same line again.</figcaption></figure>
 </div>
-<p class="note">The screenshots show a simulated vessel.</p>
+<p class="note">All screenshots on this page show a simulated vessel.</p>
 </div></section>
 
 <section class="band" id="features"><div class="in">
 <h2>For finding your way, and for the record</h2>
 <div class="do">
-<div><h3>Kayaks, boats and other watercraft</h3><p>Type a position or import waypoints and tracks. See bearing, distance, time to go and how far you are off the line, in knots and nautical miles.</p></div>
-<div><h3>Marine science and engineering</h3><p>One switch marks on and off effort for wildlife transects and other line surveys. Off-effort track is kept but left out of effort totals, and GPS gaps are never counted.</p></div>
-<div><h3>Long days on the water</h3><p>Logs a position every 1 to 120 seconds with the screen off, and alerts you if positions stop being saved.</p></div>
+<div><h3>Kayaks, boats and other watercraft</h3><p>Type a position or import waypoints and tracks. See bearing, distance, time to go and how far you are off the line, in knots and nautical miles. An arrow points to the next waypoint, and turns with the map.</p></div>
+<div><h3>Marine science and engineering</h3><p>One switch marks on and off effort for wildlife transects and other line surveys. Off-effort track is kept but left out of effort totals, and so are GPS gaps longer than 2 minutes (more at long logging intervals).</p></div>
+<div><h3>Long days on the water</h3><p>Logs a position every 1 to 120 seconds, also with the screen off. Some phones pause their GPS to save power, so keep the phone charging if you can. If you allow notifications, it shows an alert when positions stop being saved.</p></div>
 <div><h3>Data ready to use</h3><p>Exports CSV, GPX and GeoJSON with UTC times for chartplotters, spreadsheets and GIS, plus a summary of time and distance.</p></div>
-<div><h3>Back to your position in one tap</h3><p>Pan away to look ahead or plan a route, then tap My position and the map follows your vessel again.</p></div>
-<div><h3>Waypoints in your own colors</h3><p>Flag a place with one tap while under way, or press and hold anywhere on the map. Give it a name, notes and one of seven colors, and steer back to it later.</p></div>
-<div><h3>North up or course up</h3><p>Tap the compass to turn the chart so that your course points up the screen.</p></div>
+<div><h3>A map that follows you</h3><p>Tap the compass to choose north up or course up. Move the map to look ahead, then tap My position to follow your vessel again.</p></div>
+<div><h3>Waypoints in your own colors</h3><p>Tap the flag while recording to mark where you are, or press and hold anywhere on the map. Give it a name, notes and one of seven colors, and steer back to it later.</p></div>
+<div><h3>Room for large text</h3><p>If you set large text in Android, the steering figures take the full width of their card and run on to a second line.</p></div>
 <div><h3>Closes when you close it</h3><p>Press Home or lock the screen and the survey keeps recording. Swipe SeaTransect away from your recent apps and it saves the survey and stops completely, so nothing runs unseen.</p></div>
-<div><h3>Your choice of GPS</h3><p>Use the device's own GPS, or a Bluetooth receiver that sends NMEA text. An Android phone can also send its position over Bluetooth to SeaTransect on an iPad without GPS. The iPad version is still in testing.</p></div>
+<div><h3>Your choice of GPS</h3><p>Use the device's own GPS, or a Bluetooth receiver that sends NMEA text (not yet tested with a separate receiver). An Android phone can also send its position over Bluetooth to SeaTransect on an iPad without GPS. The iPad version is still in testing and has fewer features. It has no alarms, route planner, tides or land detail.</p></div>
 </div>
 </div></section>
 
 <section class="band deep" id="charts"><div class="in">
-<img class="wide" src="tablet.jpg" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, and a panel with position, speed, course and the effort switch" width="1600" height="1000" loading="lazy">
+<img class="wide" src="tablet.jpg" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, and a panel with speed, course, position and the effort switch" width="1600" height="1000" loading="lazy">
 <div class="split">
 <div>
 <h2>Charts that work without a connection</h2>
-<p>A world coastline and depth map is built in. Before you leave, save NOAA charts for US waters and GEBCO bathymetry for anywhere, with ready-made areas for Colombia, the Antarctic Peninsula and the Ross Sea. Around Palmer Station, Antarctica, a detailed coastline and depths are built in, with no download needed. You can also import your own MBTiles charts.</p>
+<p>A world coastline and depth map is built in. Before you leave, save NOAA charts for US waters and, for anywhere in the world, GEBCO bathymetry and land detail: a sharp coastline with roads, trails and place names. There are ready-made GEBCO areas for Colombia, the Antarctic Peninsula and the Ross Sea. Around Palmer Station, Antarctica, a detailed coastline and depths are built in, with no download needed. You can also import your own MBTiles charts made of images.</p>
 <p>The Layers button switches charts on and off with the map still in view, and dims them for dusk or night.</p>
-<p><strong>SeaTransect is an aid, not a certified chart system or your only means of navigation.</strong> Keep official charts aboard and a proper lookout. GEBCO bathymetry must not be used for navigation, and routes take no account of land, depth or hazards.</p>
+<p><strong>SeaTransect is an aid, not a certified chart system or your only means of navigation.</strong> Keep official charts aboard and a proper lookout. GEBCO bathymetry must not be used for navigation. Land detail is not made for it either: it is mapped by volunteers, and breakwaters can be missing.</p>
 </div>
 <div class="shots pair">
-<figure><img src="layers.jpg" alt="The Layers panel open over the chart, with brightness choices Day, Dusk and Night and switches for GEBCO bathymetry and NOAA charts" width="720" height="1441" loading="lazy"><figcaption>Choose charts and brightness without leaving the map.</figcaption></figure>
+<figure><img src="land.jpg" alt="Cartagena, Colombia, with land detail: a sharp coastline, streets and place names, with shaded depths at sea and a vessel leaving the harbor" width="720" height="1441" loading="lazy"><figcaption>Land detail at Cartagena, Colombia. View it online, or save an area before you leave.</figcaption></figure>
 <figure><img src="palmer.jpg" alt="A survey track among the islands near Palmer Station, Antarctica, on the built-in map with coastline and shaded depths" width="720" height="1441" loading="lazy"><figcaption>The built-in map near Palmer Station, Antarctica. No download needed.</figcaption></figure>
 </div>
 </div>
+</div></section>
+
+<section class="band page" id="planning"><div class="in split">
+<div>
+<h2>Plan the route and check the tide</h2>
+<p>Tap the map to plan a route, or add saved waypoints. Move, reorder or reverse the points, and undo any step. See the distance, and the time at a speed you choose. Save the route to change later, or export it as GPX.</p>
+<p>As you follow a route, the card shows the distance left and arrival time. Held sideways, the figures sit beside the map.</p>
+<p><strong>Routes are not checked for land, shallow water or other hazards.</strong> Check each leg on an official chart.</p>
+<p>See tide times and heights to the end of 2050 at more than 5,000 stations, most in the United States. No connection needed.</p>
+<p><strong>Tides are predictions, not official tables, and not for navigation.</strong> Wind, air pressure and rivers can change the height by a meter or more, and the times too. Tidal currents are not included.</p>
+</div>
+<div class="shots pair">
+<figure><img src="route-planner.jpg" alt="A route of five points from Sausalito to Ayala Cove being planned on the chart. A card gives 1.97 nautical miles, and 34 minutes at 3.5 knots" width="720" height="1441" loading="lazy"><figcaption>Tap the map to add a point, or + to add one between.</figcaption></figure>
+<figure><img src="tides.jpg" alt="The Tides page for Angel Island in San Francisco Bay: now 1.9 feet and falling, a curve of the day, and the times and heights of two high and two low tides" width="720" height="1441" loading="lazy"><figcaption>Tides for one day at a nearby station.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band deep" id="alarms"><div class="in">
+<img class="wide" src="sideways.jpg" alt="A phone held sideways, following a route to Ayala Cove with the course up. The map fills the screen, and a column at the right gives speed 3.7 knots, course 056 degrees, bearing 049 degrees and 0.15 nautical miles to the next waypoint, with the effort switch and Stop below" width="1600" height="720" loading="lazy">
+<h2>Alarms on a route</h2>
+<div class="do">
+<div><h3>Waypoint reached</h3><p>Sounds when you reach a waypoint, or pass it a little to one side.</p></div>
+<div><h3>Off course</h3><p>Sounds when you are more than 0.1 nautical miles from the line, unless you change the distance. It works on each leg once you have been near its line.</p></div>
+<div><h3>Sound and vibration</h3><p>Both use the alarm volume of your phone. You can test the sound in the app, and turn off either alarm.</p></div>
+</div>
+<p style="margin-top:34px"><strong>Do not rely on these alarms alone to warn you.</strong> Phones and devices differ, and how the alarms behave cannot be tested on all of them. That includes how loud they are and whether they sound while the phone is asleep. They need good GPS positions, and some phones stop their GPS while they lie still with the screen off. They do not warn of land, shallow water or other vessels, and do not replace a lookout.</p>
+<p>SeaTransect is not safety equipment. It does not send distress calls.</p>
 </div></section>
 
 <section class="band page" id="surveys"><div class="in split">
@@ -133,7 +160,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p>Choose Follow this track to run the same line again.</p>
 </div>
 <div class="shots pair">
-<figure><img src="surveys.jpg" alt="List of saved surveys with favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys, with favorites first.</figcaption></figure>
+<figure><img src="surveys.jpg" alt="The Tracks page, with a list of saved surveys, favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys under Tracks, with favorites first.</figcaption></figure>
 <figure><img src="statistics.jpg" alt="Statistics of one survey: 3.98 nautical miles in 20 minutes 10 seconds, average speed 11.8 knots, top speed 13.2 knots" width="720" height="1441" loading="lazy"><figcaption>Statistics for one transect.</figcaption></figure>
 </div>
 </div></section>
@@ -145,28 +172,34 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <div><h3>No accounts, ads or analytics</h3><p>There is nothing to sign up for, and the app holds no advertising or usage tracking.</p></div>
 <div><h3>Your surveys are kept on your device</h3><p>They sit in the app's private storage, which other apps cannot read. You decide what to export, and to whom.</p></div>
 </div>
-<p class="more"><strong>What can leave your device:</strong> while online, the app asks NOAA and GEBCO for charts of the area on your map, and you can turn that off. Exports go where you send them. Sharing GPS with an iPad is off until you turn it on. If Android backup is on, Google keeps a copy in your own account. The <a href="#privacy">privacy policy</a> has the details.</p>
+<p class="more"><strong>What can leave your device:</strong> while online, the app asks NOAA, GEBCO and OpenFreeMap for charts and land detail of the area on your map, and you can turn that off. Exports go where you send them. Sharing GPS with an iPad is off until you turn it on. If Android backup is on, Google keeps a copy in your own account. The <a href="#privacy">privacy policy</a> has the details.</p>
 </div></section>
 
 <section class="band" id="privacy"><div class="in"><div class="policy">
 <h2>Privacy policy</h2>
-<p>Last updated: 21 December 2026. This policy covers the SeaTransect app for Android (org.seatransect.app). It is made by the developer named on the app's Google Play page. Contact: <a href="mailto:LogOfCortez@outlook.com">LogOfCortez@outlook.com</a>.</p>
+<p>Last updated: 22 December 2026. This policy covers the SeaTransect app for Android (org.seatransect.app). It is made by the developer named on the app's Google Play page. Contact: <a href="mailto:LogOfCortez@outlook.com">LogOfCortez@outlook.com</a>.</p>
 <p><strong>In short:</strong> your surveys and positions stay on your device unless you choose to send them. SeaTransect has no accounts, advertising or analytics. We receive no data from the app and sell none.</p>
 <h3>What the app uses on your device</h3>
 <ul>
-<li><strong>Precise location</strong>, to record the track of a survey, show your position and guide you to waypoints. While a survey is recording or sharing is on, this continues with the app in the background or the screen off. A notification shows this if you allow notifications. Swiping the app away from your recent apps ends the survey and stops all location use.</li>
+<li><strong>Precise location</strong>, to record the track of a survey, show your position, guide you to waypoints and sound the alarms you use. With the app in the background or the screen off, it is used only while one of these is on:
+<ul>
+<li>a survey is recording, or waiting to start by itself on the first position;</li>
+<li>you are following a route with the waypoint or off course alarm on, until the route ends or about an hour after the vessel last moved;</li>
+<li>you are sharing GPS with an iPad.</li>
+</ul>
+A notification shows this if you allow notifications. Swiping the app away from your recent apps ends the survey and stops all location use.</li>
 <li><strong>Bluetooth</strong>, to connect to a GPS receiver you choose, or to share positions with an iPad if you turn that on.</li>
 <li><strong>What you type</strong>: survey, vessel and observer names, notes, waypoints and a default email address for exports.</li>
 </ul>
 <h3>When data leaves your device</h3>
 <ul>
-<li><strong>Charts.</strong> While online, the app asks two public map services for the area shown on the map, which is often where you are. They are the General Bathymetric Chart of the Oceans (GEBCO) and the US National Oceanic and Atmospheric Administration (NOAA). Each request contains the map area and the app's name. As with any website, the service also sees your internet address. The requests are encrypted and contain no name, account or survey. How long those services keep them is up to them. You can stop this by turning off "Download charts while viewing" in Settings, under Offline charts. Saving an area for offline use also asks them for that area.</li>
+<li><strong>Charts.</strong> While online, the app asks three public map services for the area shown on the map, which is often where you are. They are the General Bathymetric Chart of the Oceans (GEBCO), the US National Oceanic and Atmospheric Administration (NOAA) and <a href="https://openfreemap.org">OpenFreeMap</a>, which provides land detail from OpenStreetMap. Each request contains the map area and the app's name. As with any website, the service also sees your internet address. The requests are encrypted and contain no name, account or survey. How long those services keep them is up to them. You can stop this by turning off "Download charts while viewing" in Settings, under Offline charts. Saving an area for offline use also asks them for that area. Tide times are worked out on your device and ask no one.</li>
 <li><strong>Exports.</strong> When you export a survey, the file goes to the app or person you choose.</li>
 <li><strong>Share GPS with iPad.</strong> While you have this on, positions go over Bluetooth to a nearby device that you paired. It is off until you turn it on.</li>
 <li><strong>Android backup.</strong> If backup is on in your Android settings, Google keeps a copy of your surveys, routes and settings in your own Google account, under Google's terms.</li>
 </ul>
 <h3>Keeping and deleting data</h3>
-<p>Surveys stay on the device until you delete them. Delete one under Surveys, or delete everything on the device by uninstalling the app. Copies in your Android backup are managed in your Google account, and exported files are wherever you sent them. We hold no copy, so there is nothing for us to delete.</p>
+<p>Surveys stay on the device until you delete them. Delete one under Tracks. The app also keeps a private copy of files you export, and clears copies older than a week when you next export. Waypoints and routes also stay until you delete them. You can delete everything on the device by uninstalling the app. Copies in your Android backup are managed in your Google account, and exported files are wherever you sent them. We hold no copy, so there is nothing for us to delete.</p>
 <h3>Security</h3>
 <p>Surveys are kept in the app's private storage, which other apps cannot read. Receiving shared positions over Bluetooth requires pairing.</p>
 <h3>Children</h3>
@@ -179,7 +212,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <footer class="band"><div class="in">
 <p>SeaTransect is independent. It does not represent, and is not affiliated with, any government agency.</p>
 <p><a href="#privacy">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
-<p>US charts: <a href="https://nauticalcharts.noaa.gov">NOAA Office of Coast Survey</a>. Bathymetry: imagery reproduced from the GEBCO Grid, <a href="https://www.gebco.net">GEBCO Compilation Group</a>. Built-in map: made with <a href="https://www.naturalearthdata.com">Natural Earth</a>. Near Palmer Station: coastline from the <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a> (CC BY 4.0), and depths from the <a href="https://www.gmrt.org">GMRT Synthesis</a>, Ryan et al. 2009 (CC BY 4.0).</p>
+<p>US charts: <a href="https://nauticalcharts.noaa.gov">NOAA Office of Coast Survey</a>. Bathymetry: imagery reproduced from the GEBCO Grid, <a href="https://www.gebco.net">GEBCO Compilation Group</a>. Land detail: <a href="https://openfreemap.org">OpenFreeMap</a>, © <a href="https://www.openmaptiles.org">OpenMapTiles</a>, data from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Tides: stations from <a href="https://tidesandcurrents.noaa.gov">NOAA CO-OPS</a>, <a href="https://doi.org/10.17882/109129">TICON-4</a> by Hart-Davis, Dettmering and Seitz (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and Kartverket (CC BY 4.0), by way of the <a href="https://github.com/openwatersio/tide-database">Neaps tide database</a>, with place names from GeoNames and Marine Regions (CC BY 4.0), converted for this app. Built-in map: made with <a href="https://www.naturalearthdata.com">Natural Earth</a>. Near Palmer Station: coastline from the <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a> (CC BY 4.0), and depths from the <a href="https://www.gmrt.org">GMRT Synthesis</a>, Ryan et al. 2009 (CC BY 4.0).</p>
 </div></footer>
 </body>
 </html>
