@@ -3,3 +3,11 @@
 The website, privacy policy and terms of service for SeaTransect, an offline GPS logger and waypoint guide for Android.
 
 Served by GitHub Pages from the `main` branch. Edit `index.html` (or `terms.html` for the terms of service) and push to update the site.
+
+## Changing the site
+
+- **Photos.** After replacing a `.jpg`, run `python tools/images.py` (needs Pillow). It makes the smaller WebP copies in `img/` that browsers load.
+- **Text.** When a page changes, update its `lastmod` date in `sitemap.xml`. When features change, check the structured data near the top of `index.html` too.
+- **Link preview.** `share.jpg` (1200 x 630) is the picture shown when someone shares a link.
+- **Font.** Figtree is kept in `fonts/` under its open license, so visiting the site asks no other company for anything.
+- **Moving to a custom domain.** Replace `https://rosstheboss-831.github.io/seatransect/` in `index.html`, `terms.html` and `sitemap.xml`, set the `base` in `404.html` to `/`, and add a `robots.txt` that names the sitemap. Until then a `robots.txt` here would do nothing: search engines read it only from the top of a domain.

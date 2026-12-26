@@ -2,14 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SeaTransect</title>
+<title>SeaTransect: offline GPS logger and waypoint guide for Android</title>
 <meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
 <meta name="description" content="An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2b47">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%230b2b47'/%3E%3Cpath transform='translate(102 70) scale(.8)' fill='%23fff' d='M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://rosstheboss-831.github.io/seatransect/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeaTransect">
+<meta property="og:title" content="SeaTransect: log your track on the water, far from any signal">
+<meta property="og:description" content="An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.">
+<meta property="og:url" content="https://rosstheboss-831.github.io/seatransect/">
+<meta property="og:image" content="https://rosstheboss-831.github.io/seatransect/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SeaTransect, an offline GPS logger and waypoint guide for Android, beside a phone showing a survey track on a chart">
+<meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c2e);--ink:light-dark(#0b2438,#e6f1f8);--soft:light-dark(#3f5a6b,#a9c3d3);--rule:light-dark(#c9dae4,#23445c);--link:light-dark(#0b5a85,#8ccbf0);--sea:#1d7dab;--deep:#0b2b47;--track:#ff9838}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -17,6 +31,7 @@ html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
+.skip{position:absolute;left:16px;top:-80px;z-index:2;background:#fff;color:#0b2b47;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}.skip:focus{top:0}main:focus{outline:none}
 a:focus-visible{outline:3px solid var(--track);outline-offset:3px;border-radius:4px}
 h1,h2,h3,p,ul,dl{margin:0}
 h1{font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
@@ -60,10 +75,52 @@ footer{background:var(--deep);color:#d9ecf6;border-top:6px solid var(--track);fo
 footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 @media(max-width:560px){.shots:not(.pair){grid-template-columns:1fr;max-width:300px;margin-inline:auto;gap:36px}.hero nav b{flex-basis:100%}}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://rosstheboss-831.github.io/seatransect/#website",
+   "url": "https://rosstheboss-831.github.io/seatransect/",
+   "name": "SeaTransect",
+   "description": "An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://rosstheboss-831.github.io/seatransect/#app",
+   "name": "SeaTransect",
+   "url": "https://rosstheboss-831.github.io/seatransect/",
+   "description": "An offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.",
+   "applicationCategory": "TravelApplication",
+   "operatingSystem": "Android 10 and later",
+   "inLanguage": "en",
+   "image": "https://rosstheboss-831.github.io/seatransect/icon-512.png",
+   "screenshot": [
+    "https://rosstheboss-831.github.io/seatransect/logging.jpg",
+    "https://rosstheboss-831.github.io/seatransect/navigate.jpg",
+    "https://rosstheboss-831.github.io/seatransect/route-planner.jpg",
+    "https://rosstheboss-831.github.io/seatransect/tides.jpg",
+    "https://rosstheboss-831.github.io/seatransect/surveys.jpg"
+   ],
+   "featureList": [
+    "Logs a GPS track without a connection, also with the screen off",
+    "Guides you to waypoints and along routes with bearing, distance and time to go",
+    "Shows NOAA charts and GEBCO bathymetry saved for offline use",
+    "Predicts tide times and heights at more than 5,000 stations, most in the United States",
+    "Marks on and off effort for wildlife transects and other line surveys",
+    "Exports CSV, GPX and GeoJSON"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main text</a>
 <header class="hero">
-<nav><b>SeaTransect</b><a href="#features">Features</a><a href="#charts">Charts</a><a href="#planning">Planning</a><a href="#alarms">Alarms</a><a href="#surveys">Surveys</a><a href="#your-data">Your data</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
+<nav aria-label="Main"><b>SeaTransect</b><a href="#features">Features</a><a href="#charts">Charts</a><a href="#planning">Planning</a><a href="#alarms">Alarms</a><a href="#surveys">Surveys</a><a href="#your-data">Your data</a><a href="#privacy">Privacy</a><a href="terms.html">Terms</a></nav>
 <div class="copy">
 <h1>Log your track on the water, far from any signal</h1>
 <p>SeaTransect is an offline GPS logger and waypoint guide for kayaks, boats and other watercraft, and for marine scientists and engineers.</p>
@@ -82,14 +139,14 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 </svg>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="band sea"><div class="in">
 <h2>Open it, and recording starts</h2>
 <p class="lead">Prefer to start each survey yourself? Turn automatic recording off.</p>
 <div class="shots">
-<figure><img src="logging.jpg" alt="Main screen with a NOAA chart of San Francisco Bay, a curved survey track in orange with two waypoint flags, Drifter 1 out and Harbor porpoise, the vessel arrow pointing along its course, and a green On effort button" width="720" height="1441"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Tap the flag to mark a sighting or a station where you are.</figcaption></figure>
-<figure><img src="navigate.jpg" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. A card at the top gives bearing 049 degrees, 0.15 nautical miles, 2 minutes, says the line is 47 meters to the left, and gives 0.82 nautical miles left for the trip with arrival at 12:45 PST" width="720" height="1441"><figcaption>Follow a route. The card gives bearing, distance, time to go, which way the line is, and when the trip ends.</figcaption></figure>
-<figure><img src="past-track.jpg" alt="A past transect drawn in purple beside the current one in orange, with a My position button to return to the vessel" width="720" height="1441"><figcaption>Show a past track on the map, or follow the same line again.</figcaption></figure>
+<figure><img src="logging.jpg" srcset="img/logging-480.webp 480w, img/logging-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="Main screen with a NOAA chart of San Francisco Bay, a curved survey track in orange with two waypoint flags, Drifter 1 out and Harbor porpoise, the vessel arrow pointing along its course, and a green On effort button" width="720" height="1441" loading="lazy"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Tap the flag to mark a sighting or a station where you are.</figcaption></figure>
+<figure><img src="navigate.jpg" srcset="img/navigate-480.webp 480w, img/navigate-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. A card at the top gives bearing 049 degrees, 0.15 nautical miles, 2 minutes, says the line is 47 meters to the left, and gives 0.82 nautical miles left for the trip with arrival at 12:45 PST" width="720" height="1441" loading="lazy"><figcaption>Follow a route. The card gives bearing, distance, time to go, which way the line is, and when the trip ends.</figcaption></figure>
+<figure><img src="past-track.jpg" srcset="img/past-track-480.webp 480w, img/past-track-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A past transect drawn in purple beside the current one in orange, with a My position button to return to the vessel" width="720" height="1441" loading="lazy"><figcaption>Show a past track on the map, or follow the same line again.</figcaption></figure>
 </div>
 <p class="note">All screenshots on this page show a simulated vessel.</p>
 </div></section>
@@ -110,7 +167,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 </div></section>
 
 <section class="band deep" id="charts"><div class="in">
-<img class="wide" src="tablet.jpg" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, and a panel with speed, course, position and the effort switch" width="1600" height="1000" loading="lazy">
+<img class="wide" src="tablet.jpg" srcset="img/tablet-800.webp 800w, img/tablet-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, and a panel with speed, course, position and the effort switch" width="1600" height="1000" loading="lazy">
 <div class="split">
 <div>
 <h2>Charts that work without a connection</h2>
@@ -119,8 +176,8 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p><strong>SeaTransect is an aid, not a certified chart system or your only means of navigation.</strong> Keep official charts aboard and a proper lookout. GEBCO bathymetry must not be used for navigation. Land detail is not made for it either: it is mapped by volunteers, and breakwaters can be missing.</p>
 </div>
 <div class="shots pair">
-<figure><img src="land.jpg" alt="Cartagena, Colombia, with land detail: a sharp coastline, streets and place names, with shaded depths at sea and a vessel leaving the harbor" width="720" height="1441" loading="lazy"><figcaption>Land detail at Cartagena, Colombia. View it online, or save an area before you leave.</figcaption></figure>
-<figure><img src="palmer.jpg" alt="A survey track among the islands near Palmer Station, Antarctica, on the built-in map with coastline and shaded depths" width="720" height="1441" loading="lazy"><figcaption>The built-in map near Palmer Station, Antarctica. No download needed.</figcaption></figure>
+<figure><img src="land.jpg" srcset="img/land-480.webp 480w, img/land-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="Cartagena, Colombia, with land detail: a sharp coastline, streets and place names, with shaded depths at sea and a vessel leaving the harbor" width="720" height="1441" loading="lazy"><figcaption>Land detail at Cartagena, Colombia. View it online, or save an area before you leave.</figcaption></figure>
+<figure><img src="palmer.jpg" srcset="img/palmer-480.webp 480w, img/palmer-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="A survey track among the islands near Palmer Station, Antarctica, on the built-in map with coastline and shaded depths" width="720" height="1441" loading="lazy"><figcaption>The built-in map near Palmer Station, Antarctica. No download needed.</figcaption></figure>
 </div>
 </div>
 </div></section>
@@ -135,13 +192,13 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p><strong>Tides are predictions, not official tables, and not for navigation.</strong> Wind, air pressure and rivers can change the height by a meter or more, and the times too. Tidal currents are not included.</p>
 </div>
 <div class="shots pair">
-<figure><img src="route-planner.jpg" alt="A route of five points from Sausalito to Ayala Cove being planned on the chart. A card gives 1.97 nautical miles, and 34 minutes at 3.5 knots" width="720" height="1441" loading="lazy"><figcaption>Tap the map to add a point, or + to add one between.</figcaption></figure>
-<figure><img src="tides.jpg" alt="The Tides page for Angel Island in San Francisco Bay: now 1.9 feet and falling, a curve of the day, and the times and heights of two high and two low tides" width="720" height="1441" loading="lazy"><figcaption>Tides for one day at a nearby station.</figcaption></figure>
+<figure><img src="route-planner.jpg" srcset="img/route-planner-480.webp 480w, img/route-planner-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="A route of five points from Sausalito to Ayala Cove being planned on the chart. A card gives 1.97 nautical miles, and 34 minutes at 3.5 knots" width="720" height="1441" loading="lazy"><figcaption>Tap the map to add a point, or + to add one between.</figcaption></figure>
+<figure><img src="tides.jpg" srcset="img/tides-480.webp 480w, img/tides-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="The Tides page for Angel Island in San Francisco Bay: now 1.9 feet and falling, a curve of the day, and the times and heights of two high and two low tides" width="720" height="1441" loading="lazy"><figcaption>Tides for one day at a nearby station.</figcaption></figure>
 </div>
 </div></section>
 
 <section class="band deep" id="alarms"><div class="in">
-<img class="wide" src="sideways.jpg" alt="A phone held sideways, following a route to Ayala Cove with the course up. The map fills the screen, and a column at the right gives speed 3.7 knots, course 056 degrees, bearing 049 degrees and 0.15 nautical miles to the next waypoint, with the effort switch and Stop below" width="1600" height="720" loading="lazy">
+<img class="wide" src="sideways.jpg" srcset="img/sideways-800.webp 800w, img/sideways-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="A phone held sideways, following a route to Ayala Cove with the course up. The map fills the screen, and a column at the right gives speed 3.7 knots, course 056 degrees, bearing 049 degrees and 0.15 nautical miles to the next waypoint, with the effort switch and Stop below" width="1600" height="720" loading="lazy">
 <h2>Alarms on a route</h2>
 <div class="do">
 <div><h3>Waypoint reached</h3><p>Sounds when you reach a waypoint, or pass it a little to one side.</p></div>
@@ -160,8 +217,8 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p>Choose Follow this track to run the same line again.</p>
 </div>
 <div class="shots pair">
-<figure><img src="surveys.jpg" alt="The Tracks page, with a list of saved surveys, favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys under Tracks, with favorites first.</figcaption></figure>
-<figure><img src="statistics.jpg" alt="Statistics of one survey: 3.98 nautical miles in 20 minutes 10 seconds, average speed 11.8 knots, top speed 13.2 knots" width="720" height="1441" loading="lazy"><figcaption>Statistics for one transect.</figcaption></figure>
+<figure><img src="surveys.jpg" srcset="img/surveys-480.webp 480w, img/surveys-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="The Tracks page, with a list of saved surveys, favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys under Tracks, with favorites first.</figcaption></figure>
+<figure><img src="statistics.jpg" srcset="img/statistics-480.webp 480w, img/statistics-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="Statistics of one survey: 3.98 nautical miles in 20 minutes 10 seconds, average speed 11.8 knots, top speed 13.2 knots" width="720" height="1441" loading="lazy"><figcaption>Statistics for one transect.</figcaption></figure>
 </div>
 </div></section>
 
