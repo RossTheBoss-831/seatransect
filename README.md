@@ -11,3 +11,4 @@ Served by GitHub Pages from the `main` branch. Edit `index.html` (or `terms.html
 - **Link preview.** `share.jpg` (1200 x 630) is the picture shown when someone shares a link.
 - **Font.** Figtree is kept in `fonts/` under its open license, so visiting the site asks no other company for anything.
 - **Moving to a custom domain.** Replace `https://rosstheboss-831.github.io/seatransect/` in `index.html`, `terms.html` and `sitemap.xml`, set the `base` in `404.html` to `/`, and add a `robots.txt` that names the sitemap. Until then a `robots.txt` here would do nothing: search engines read it only from the top of a domain.
+- **Position links.** `pin.html` is where the links from the app's copy button lead (Android 1.37.0). Links already sent keep pointing to it, so do not move or rename it. On a custom domain, change the address in the app's `PinLink.kt` and `AndroidManifest.xml` too.
