@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!--
-The page behind the links that the app's copy button makes. They lead to p, which GitHub Pages takes for p.html, followed by # and the position and time in 15 letters and digits. PinLink.kt in the app says how they are packed.
-It also reads the figures written out, latitude,longitude,time, which links from version 1.37.0 have. Those lead to pin.html, which passes them on to here.
+The page behind the links that the app's copy button makes. They lead to p, which GitHub Pages takes for p.html, followed by # and the position, time, speed and course in 19 letters and digits. Without speed and course there are 15. PinLink.kt in the app says how they are packed.
+It also reads the figures written out, latitude,longitude,time,speed,course, as links from version 1.37.0 have the first three. Those lead to pin.html, which passes them on to here.
 What follows the # is never sent to a server, so neither this site nor its host learns the position. Keep it that way: no maps, scripts or pictures from elsewhere.
 Links already sent lead here, so the page must stay at this address and go on reading both forms.
 -->
@@ -32,6 +32,8 @@ ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px;margin:22px 0 0;padd
 a{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 [hidden]{display:none!important}
 .place{font-size:clamp(24px,4vw,30px);font-weight:700;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.motion{margin-top:4px;font-size:24px;font-weight:700}
+.motion:empty{display:none}
 .do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
 .main{background:#fff;color:#0b2b47;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px}
 a:focus-visible{outline:3px solid #ff9838;outline-offset:3px;border-radius:4px}
@@ -43,6 +45,7 @@ svg{display:block;width:100%;height:auto;min-height:170px}
 <b>SeaTransect</b>
 <h1 id="title">A position</h1>
 <p class="place" id="place"></p>
+<p class="motion" id="motion"></p>
 <p id="time"></p>
 <p id="missing" hidden>SeaTransect did not open. It may not be on this phone yet, or be older than version 1.37.</p>
 <p class="do"><a class="main" id="open" hidden>Open in SeaTransect</a><a id="other" hidden></a></p>
@@ -50,10 +53,10 @@ svg{display:block;width:100%;height:auto;min-height:170px}
 <ul><li><a href="./">About SeaTransect</a></li><li><a href="./#privacy">Privacy policy</a></li></ul>
 <noscript><p>This page needs JavaScript to read the position from the link.</p></noscript>
 <script>
-const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", LONGITUDES = 36000001, LATITUDES = 18000001;
+const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", LONGITUDES = 36000001, LATITUDES = 18000001, COURSES = 361, SPEEDS = 10001;
 /** The figures packed in a code, written out, or null if a part of it is wrong or missing. */
 const unpack = code => {
-  if (!/^([0-9A-Za-z]{10}|[0-9A-Za-z]{15})$/.test(code)) return null;
+  if (!/^([0-9A-Za-z]{10}|[0-9A-Za-z]{15}|[0-9A-Za-z]{19})$/.test(code)) return null;
   const n = [...code].map(c => DIGITS.indexOf(c)), last = n.pop();
   if (n.reduce((sum, d) => (sum * 31 + d) % 61, 7) !== last) return null;
   const number = digits => digits.reduce((sum, d) => sum * 62 + d, 0);
@@ -61,12 +64,18 @@ const unpack = code => {
   if (place >= LATITUDES * LONGITUDES) return null;
   const degrees = steps => (steps / 100000).toFixed(5);
   const figures = [degrees(Math.floor(place / LONGITUDES) - 9000000), degrees(place % LONGITUDES - 18000000)];
-  if (n.length > 9) figures.push(new Date(Date.UTC(2026, 0, 1) + number(n.slice(9)) * 1000).toISOString().replace(/[-:]|\.000/g, ""));
+  if (n.length > 9) figures.push(new Date(Date.UTC(2026, 0, 1) + number(n.slice(9, 14)) * 1000).toISOString().replace(/[-:]|\.000/g, ""));
+  if (n.length > 14) {
+    // The last of each is for none.
+    const motion = number(n.slice(14)), speed = Math.floor(motion / COURSES), course = motion % COURSES;
+    if (speed >= SPEEDS) return null;
+    figures.push(speed < SPEEDS - 1 ? (speed / 10).toFixed(1) : "", course < COURSES - 1 ? course : "");
+  }
   return figures.join(",");
 };
 const show = () => {
   const $ = id => document.getElementById(id);
-  const [, lat, lon, when] = /^(-?\d{1,2}(?:\.\d{1,12})?),(-?\d{1,3}(?:\.\d{1,12})?)(?:,(\d{8}T\d{6}Z))?$/.exec(unpack(location.hash.slice(1)) ?? location.hash.slice(1).replace(/%2C/gi, ",")) || [];
+  const [, lat, lon, when, knots, course] = /^(-?\d{1,2}(?:\.\d{1,12})?),(-?\d{1,3}(?:\.\d{1,12})?)(?:,(\d{8}T\d{6}Z)(?:,(\d{1,4}(?:\.\d)?)?,(\d{1,3})?)?)?$/.exec(unpack(location.hash.slice(1)) ?? location.hash.slice(1).replace(/%2C/gi, ",")) || [];
   const known = lat !== undefined && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
   const android = /Android/i.test(navigator.userAgent);
   $("title").textContent = known ? "A position" : "There is no position in this link";
@@ -74,7 +83,7 @@ const show = () => {
   $("other").hidden = !known;
   $("note").hidden = known && android;
   $("missing").hidden = !(known && android && location.search === "?missing");
-  $("place").textContent = $("time").textContent = "";
+  $("place").textContent = $("motion").textContent = $("time").textContent = "";
   if (!known) { $("note").textContent = "Part of it may have been lost on the way. Ask for it to be sent again."; return; }
   // Degrees and decimal minutes, as in the app. Rounded first, so that 59.9996 minutes becomes the next degree.
   const words = (v, letters) => {
@@ -82,10 +91,12 @@ const show = () => {
     return `${Math.floor(t / 60000)}° ${(t % 60000 / 1000).toFixed(3).padStart(6, "0")}′ ${letters[v < 0 ? 1 : 0]}`;
   };
   $("place").textContent = `${words(+lat, "NS")}  ${words(+lon, "EW")}`;
+  // As in the app, a vessel that hardly moves counts as stopped, because a GPS course then swings about.
+  $("motion").textContent = knots && knots * 1852 / 3600 < 0.5 ? "Stopped" : [knots && `${(+knots).toFixed(1)} kn`, course && `course ${course.padStart(3, "0")}°`].filter(Boolean).join(", ").replace(/^c/, "C");
   const at = when && new Date(when.replace(/(....)(..)(..)T(..)(..)(..)Z/, "$1-$2-$3T$4:$5:$6Z"));
   if (at && !isNaN(at)) $("time").textContent = "Taken " + at.toLocaleString("en-US", {dateStyle: "medium", timeStyle: "long"}) + ". The vessel may have moved since.";
   const back = `${location.origin}${location.pathname}?missing${location.hash}`;
-  $("open").href = `intent://pin/${lat},${lon}${when ? "," + when : ""}#Intent;scheme=seatransect;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(back)};end`;
+  $("open").href = `intent://pin/${lat},${lon}${when ? "," + when : ""}${knots || course ? `,${knots ?? ""},${course ?? ""}` : ""}#Intent;scheme=seatransect;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(back)};end`;
   $("other").href = android ? `geo:${lat},${lon}?q=${lat},${lon}` : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=13/${lat}/${lon}`;
   $("other").textContent = android ? "Open in another map app" : "Show it on OpenStreetMap";
 };
