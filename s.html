@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+The page behind the links with which the app shares a waypoint or a route. They lead to s, which GitHub Pages takes for s.html, followed by # and what is shared in letters and digits. ShareLink.kt in the app says how it is packed.
+What follows the # is never sent to a server, so neither this site nor its host learns the places. Keep it that way: no maps, scripts or pictures from elsewhere. The GPX file is made here in the browser.
+Links already sent lead here, so the page must stay at this address and go on reading them. Positions have a page of their own, p.html.
+-->
+<title>Shared from SeaTransect</title>
+<meta name="description" content="Open this waypoint or route in SeaTransect, the offline GPS logger and waypoint guide.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeaTransect">
+<meta property="og:title" content="A waypoint or route from SeaTransect">
+<meta property="og:description" content="Open it to see the places, and to show them in the app.">
+<meta property="og:image" content="https://rosstheboss-831.github.io/seatransect/share.jpg">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2b47">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(#0b2b47,#176a93);color:#f6fbfe;font:20px/1.45 Figtree,system-ui,sans-serif}
+main{flex:1;width:min(1160px,90vw);margin:auto;padding:clamp(44px,10vh,120px) 0 32px}
+b{font-size:19px}
+h1{margin:4px 0 0;overflow-wrap:anywhere;font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+p{margin:18px 0 0;max-width:27em}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px;margin:22px 0 0;padding:0}
+a{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}
+.place{font-size:clamp(24px,4vw,30px);font-weight:700;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.kind{margin-top:22px;font-size:24px;font-weight:700}
+ol{margin:32px 0 0;padding-left:1.8em}
+li::marker{font-variant-numeric:tabular-nums}
+ol li{margin-top:12px;padding-left:6px;overflow-wrap:anywhere}
+ol span{display:block;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.name{font-weight:700}
+.do{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:26px}
+.main{background:#fff;color:#0b2b47;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px}
+a:focus-visible{outline:3px solid #ff9838;outline-offset:3px;border-radius:4px}
+svg{display:block;width:100%;height:auto;min-height:170px}
+</style>
+</head>
+<body>
+<main>
+<b>SeaTransect</b>
+<p class="kind" id="kind"></p>
+<h1 id="title">Shared from SeaTransect</h1>
+<p class="place" id="place"></p>
+<p id="missing" hidden>SeaTransect did not open. It may not be on this phone yet, or be older than version 1.39.</p>
+<p class="do"><a class="main" id="open" hidden>Open in SeaTransect</a><a id="file" hidden>Save as a GPX file</a><a id="other" hidden></a></p>
+<p id="note"></p>
+<ol id="points" hidden></ol>
+<ul><li><a href="./">About SeaTransect</a></li><li><a href="./#privacy">Privacy policy</a></li></ul>
+<noscript><p>This page needs JavaScript to read the places from the link.</p></noscript>
+<script>
+const DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+/** What a code holds, {isRoute, name, points: [{lat, lon, name}]}, or null if a part of it is wrong or missing. */
+const unpack = code => {
+  if (!/^[0-9A-Za-z]{1,4000}$/.test(code)) return null;
+  let hex = [...code].reduce((n, c) => n * 62n + BigInt(DIGITS.indexOf(c)), 0n).toString(16);
+  if (hex.length % 2) hex = "0" + hex;
+  const all = hex.match(/../g).map(h => parseInt(h, 16)), bytes = all.slice(0, -3);
+  let crc = -1;
+  for (const b of bytes) {
+    crc ^= b;
+    for (let i = 0; i < 8; i++) crc = crc >>> 1 ^ (crc & 1 ? 0xEDB88320 : 0);
+  }
+  if (!bytes.length || all.slice(-3).some((b, i) => b !== (~crc >>> 8 * i & 255))) return null;
+  let at = 0, lat = 0, lon = 0;
+  const number = () => {
+    for (let value = 0, factor = 1; factor < 2 ** 35 && at < bytes.length; factor *= 128) {
+      const b = bytes[at++];
+      value += b % 128 * factor;
+      if (b < 128) return value;
+    }
+    throw new RangeError();
+  };
+  const text = () => {
+    const size = number();
+    if (size > bytes.length - at) throw new RangeError();
+    // Without line breaks and signs that turn the text round, as in the app.
+    return new TextDecoder("utf-8", {ignoreBOM: true}).decode(new Uint8Array(bytes.slice(at, at += size))).replace(/[\u0000-\u001F\u007F-\u009F\u2028-\u202E\u2066-\u2069]/g, "").trim();
+  };
+  const step = () => { const n = number(); return n % 2 ? -(n + 1) / 2 : n / 2; };
+  const point = () => {
+    lat += step();
+    lon += step();
+    if (Math.abs(lat) > 9000000 || Math.abs(lon) > 18000000) throw new RangeError();
+    return {lat: (lat / 100000).toFixed(5), lon: (lon / 100000).toFixed(5), name: ""};
+  };
+  try {
+    const kind = number(), count = number(), name = text(), isRoute = kind === 2;
+    if (kind !== 1 && !isRoute || isRoute && !(count > 0 && count <= bytes.length)) return null;
+    const points = isRoute ? Array.from({length: count}, () => ({...point(), name: text()})) : [{...point(), name}];
+    return at === bytes.length ? {isRoute, name: name || (isRoute ? "Shared route" : "Waypoint"), points} : null;
+  } catch { return null; }
+};
+/** As the app writes it. Points without a name are numbered, because some chartplotters refuse or rename those. */
+const gpx = ({isRoute, name, points}) => {
+  const xml = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const list = points.map((p, i) => [isRoute ? "rtept" : "wpt", p, p.name || (isRoute ? `Waypoint ${i + 1}` : name)]).map(([tag, p, label]) => `<${tag} lat="${p.lat}" lon="${p.lon}"><name>${xml(label)}</name></${tag}>\n`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="SeaTransect" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${xml(name)}</name></metadata>\n${isRoute ? `<rte><name>${xml(name)}</name>\n${list}</rte>\n` : list}</gpx>\n`;
+};
+let file = "";
+const show = () => {
+  const $ = id => document.getElementById(id);
+  const code = location.hash.slice(1), shared = unpack(code);
+  const android = /Android/i.test(navigator.userAgent);
+  $("open").hidden = !(shared && android);
+  $("file").hidden = !shared;
+  $("other").hidden = !shared || shared.isRoute;
+  $("points").hidden = !shared?.isRoute;
+  $("missing").hidden = !(shared && android && location.search === "?missing");
+  $("kind").textContent = $("place").textContent = "";
+  $("points").replaceChildren();
+  URL.revokeObjectURL(file);
+  if (!shared) {
+    $("title").textContent = "There is no waypoint or route in this link";
+    $("note").textContent = "Part of it may have been lost on the way. Ask for it to be sent again.";
+    return;
+  }
+  // Degrees and decimal minutes, as in the app. Rounded first, so that 59.9996 minutes becomes the next degree.
+  const words = (v, letters) => {
+    const t = Math.round(Math.abs(v) * 60000);
+    return `${Math.floor(t / 60000)}° ${(t % 60000 / 1000).toFixed(3).padStart(6, "0")}′ ${letters[v < 0 ? 1 : 0]}`;
+  };
+  const place = p => `${words(+p.lat, "NS")}  ${words(+p.lon, "EW")}`;
+  const {isRoute, name, points} = shared, [{lat, lon}] = points;
+  $("title").textContent = name;
+  $("kind").textContent = !isRoute ? "Waypoint" : points.length === 1 ? "Route, 1 waypoint" : `Route, ${points.length} waypoints`;
+  $("note").textContent = (android ? "" : "To show it in the app, open this link on an Android phone or tablet that has SeaTransect. ") + "Most chartplotters and navigation apps can read the GPX file." + (isRoute ? " Check the route on a chart before you follow it." : "");
+  if (isRoute) $("points").append(...points.map(p => {
+    const item = document.createElement("li"), at = document.createElement("span");
+    at.textContent = place(p);
+    if (p.name) {
+      const title = document.createElement("span");
+      title.className = "name";
+      title.textContent = p.name;
+      item.append(title);
+    }
+    item.append(at);
+    return item;
+  }));
+  else $("place").textContent = place(points[0]);
+  $("file").href = file = URL.createObjectURL(new Blob([gpx(shared)], {type: "application/gpx+xml"}));
+  $("file").download = `${name.replace(/[^\p{L}\p{N}_-]/gu, "_").slice(0, 80)}.gpx`;
+  const back = `${location.origin}${location.pathname}?missing${location.hash}`;
+  $("open").href = `intent://share/${code}#Intent;scheme=seatransect;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(back)};end`;
+  $("other").href = android ? `geo:${lat},${lon}?q=${lat},${lon}` : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=13/${lat}/${lon}`;
+  $("other").textContent = android ? "Open in another map app" : "Show it on OpenStreetMap";
+};
+show();
+addEventListener("hashchange", show);
+</script>
+</main>
+<svg viewBox="0 170 1600 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="500"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
+<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="960" cy="330" r="140"/><ellipse cx="960" cy="330" rx="72" ry="140"/><path d="M960 190V470M820 330H1100M839 260H1081M839 400H1081"/></g>
+<path d="M0 372C130 345 270 345 400 372S670 399 800 372 1070 345 1200 372 1470 399 1600 372V560H0Z" fill="#1b6f9a"/>
+<path transform="translate(755 118) scale(.4)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
+<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420V560H0Z" fill="url(#w)"/>
+<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420" fill="none" stroke="#ff9838" stroke-width="14"/>
+<g fill="#ff9838" stroke="#f6fbfe" stroke-width="6"><circle cx="200" cy="420" r="18"/><circle cx="600" cy="420" r="18"/><circle cx="800" cy="420" r="18"/><circle cx="1200" cy="420" r="18"/><circle cx="1400" cy="420" r="18"/></g>
+</svg>
+</body>
+</html>
