@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <!--
-The page behind the links that the app's copy button makes. They lead to p, which GitHub Pages takes for p.html, followed by # and the position, time, speed and course in 19 letters and digits. Without speed and course there are 15. PinLink.kt in the app says how they are packed.
+The page behind the links that the app's copy button makes. They lead to p, which GitHub Pages takes for p.html, followed by # and the position, time, speed and course in 19 letters and digits. Without speed and course there are 15. With the vessel's name there are more: the 19, the name and two that check it all. PinLink.kt in the app says how they are packed.
 It also reads the figures written out, latitude,longitude,time,speed,course, as links from version 1.37.0 have the first three. Those lead to pin.html, which passes them on to here.
 What follows the # is never sent to a server, so neither this site nor its host learns the position. Keep it that way: no maps, scripts or pictures from elsewhere.
-Links already sent lead here, so the page must stay at this address and go on reading both forms.
+Links already sent lead here, so the page must stay at this address and go on reading all forms.
+Versions of the app before 1.60.0 cannot read a code with a name. So the button gives them the figures, and beside them the code, which they leave alone.
 -->
 <title>A position from SeaTransect</title>
 <meta name="description" content="Open this position in SeaTransect, the offline GPS logger and waypoint guide.">
@@ -26,7 +27,7 @@ Links already sent lead here, so the page must stay at this address and go on re
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(#0b2b47,#176a93);color:#f6fbfe;font:20px/1.45 Figtree,system-ui,sans-serif}
 main{flex:1;width:min(1160px,90vw);margin:auto;padding:clamp(44px,10vh,120px) 0 32px}
 b{font-size:19px}
-h1{margin:22px 0 0;font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+h1{margin:22px 0 0;font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
 p{margin:18px 0 0;max-width:27em}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 28px;margin:22px 0 0;padding:0}
 a{color:#fff;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
@@ -73,12 +74,27 @@ const unpack = code => {
   }
   return figures.join(",");
 };
+/** The figures of a code and the vessel's name that is with them if there are more than 19 digits, or null. */
+const read = code => {
+  if (code.length <= 19) return {figures: unpack(code), vessel: ""};
+  if (!/^[0-9A-Za-z]{22,300}$/.test(code)) return null;
+  const n = [...code].map(c => DIGITS.indexOf(c)), [high, low] = n.splice(-2);
+  if (n.reduce((sum, d) => (sum * 31 + d) % 3719, 7) !== high * 62 + low) return null;
+  // The name's UTF-8 as one large number.
+  let hex = n.slice(19).reduce((sum, d) => sum * 62n + BigInt(d), 0n).toString(16);
+  if (hex.length % 2) hex = "0" + hex;
+  const text = new TextDecoder("utf-8", {ignoreBOM: true}).decode(new Uint8Array(hex.match(/../g).map(b => parseInt(b, 16))));
+  // As in the app, without line breaks and signs that turn the text round, and no longer than the app sends.
+  const plain = text.replace(/[\u0000-\u001F\u007F-\u009F\u2028-\u202E\u2066-\u2069]/g, "").trim();
+  return {figures: unpack(code.slice(0, 19)), vessel: [...plain].slice(0, 40).join("").trim()};
+};
 const show = () => {
   const $ = id => document.getElementById(id);
-  const [, lat, lon, when, knots, course] = /^(-?\d{1,2}(?:\.\d{1,12})?),(-?\d{1,3}(?:\.\d{1,12})?)(?:,(\d{8}T\d{6}Z)(?:,(\d{1,4}(?:\.\d)?)?,(\d{1,3})?)?)?$/.exec(unpack(location.hash.slice(1)) ?? location.hash.slice(1).replace(/%2C/gi, ",")) || [];
+  const code = location.hash.slice(1), packed = read(code), vessel = packed?.figures ? packed.vessel : "";
+  const [, lat, lon, when, knots, course] = /^(-?\d{1,2}(?:\.\d{1,12})?),(-?\d{1,3}(?:\.\d{1,12})?)(?:,(\d{8}T\d{6}Z)(?:,(\d{1,4}(?:\.\d)?)?,(\d{1,3})?)?)?$/.exec(packed?.figures ?? code.replace(/%2C/gi, ",")) || [];
   const known = lat !== undefined && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
   const android = /Android/i.test(navigator.userAgent);
-  $("title").textContent = known ? "A position" : "There is no position in this link";
+  $("title").textContent = known ? (vessel ? `Position of ${vessel}` : "A position") : "There is no position in this link";
   $("open").hidden = !(known && android);
   $("other").hidden = !known;
   $("note").hidden = known && android;
@@ -96,7 +112,7 @@ const show = () => {
   const at = when && new Date(when.replace(/(....)(..)(..)T(..)(..)(..)Z/, "$1-$2-$3T$4:$5:$6Z"));
   if (at && !isNaN(at)) $("time").textContent = "Taken " + at.toLocaleString("en-US", {dateStyle: "medium", timeStyle: "long"}) + ". The vessel may have moved since.";
   const back = `${location.origin}${location.pathname}?missing${location.hash}`;
-  $("open").href = `intent://pin/${lat},${lon}${when ? "," + when : ""}${knots || course ? `,${knots ?? ""},${course ?? ""}` : ""}#Intent;scheme=seatransect;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(back)};end`;
+  $("open").href = `intent://pin/${lat},${lon}${when ? "," + when : ""}${knots || course ? `,${knots ?? ""},${course ?? ""}` : ""}#Intent;scheme=seatransect;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;${vessel ? `S.named=${encodeURIComponent("seatransect://p/" + code)};` : ""}S.browser_fallback_url=${encodeURIComponent(back)};end`;
   $("other").href = android ? `geo:${lat},${lon}?q=${lat},${lon}` : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=13/${lat}/${lon}`;
   $("other").textContent = android ? "Open in another map app" : "Show it on OpenStreetMap";
 };
