@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SeaTransect: offline GPS logger and waypoint guide for Android</title>
-<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
+<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Cream and teal poster with a humpback whale that carries two sails. Also known as: app landing page, product page, privacy policy.">
 <meta name="description" content="An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b2b47">
+<meta name="theme-color" content="#f2e6c9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a2b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,55 +25,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c2e);--ink:light-dark(#0b2438,#e6f1f8);--soft:light-dark(#3f5a6b,#a9c3d3);--rule:light-dark(#c9dae4,#23445c);--link:light-dark(#0b5a85,#8ccbf0);--sea:#1d7dab;--deep:#0b2b47;--track:#ff9838}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#0c1a2b);--ink:light-dark(#17324d,#f2e6c9);--soft:light-dark(#46586a,#c3c0b4);--rule:light-dark(#ddd0b0,#2c4560);--link:light-dark(#1d5196,#a9cbf4);--sky:light-dark(#f2e6c9,#0c1a2b);--sea:#1f5e63;--deep:#17324d;--track:#e3a13b;--focus:light-dark(#1d5196,#e3a13b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
-.skip{position:absolute;left:16px;top:-80px;z-index:2;background:#fff;color:#0b2b47;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}.skip:focus{top:0}main:focus{outline:none}
-a:focus-visible{outline:3px solid var(--track);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-80px;z-index:2;background:#fff;color:#17324d;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}.skip:focus{top:0}main:focus{outline:none}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}.sea,.deep,footer{--focus:#e3a13b}
 h1,h2,h3,p,ul,dl{margin:0}
 h1{font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:800;text-wrap:balance}
 h3{font-size:20px;line-height:1.25;font-weight:800}
 .band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
 .in{max-width:1160px;margin:auto}
-.hero{position:relative;background:linear-gradient(#0b2b47,#176a93);color:#f6fbfe;overflow:hidden}
+.hero{position:relative;background:var(--sky);color:var(--ink);overflow:hidden}
 .hero nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
 .hero nav b{font-size:19px;margin-right:auto}
-.hero nav a{color:#f6fbfe;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.hero nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .hero nav a:hover{text-decoration:underline}
 .hero .copy{position:relative;z-index:1;max-width:1160px;margin:auto;padding:clamp(20px,5vw,64px) 0 0;width:min(1160px,90vw)}
-.hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px;color:#d9ecf6}
-.hero .when{font-size:17px;font-weight:600;color:#fff;margin-top:22px}
-.hero .promise{color:#fff;font-weight:600}.hero .promise a{color:#fff}
-.sea .do p{color:#e4f1f8}.sea .more{margin-top:34px;max-width:68ch}.sea a{color:#fff}
-.hero svg{display:block;width:100%;height:auto;aspect-ratio:1600/330;min-height:170px;margin-top:-10px}
-.sea{background:var(--sea);background:#15618a;color:#fff}
+.hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px}
+.hero .when{font-size:17px;font-weight:600;margin-top:22px}
+.hero .promise{font-weight:600}
+.sea .do p{color:#f2e6c9}.sea .more{margin-top:34px;max-width:68ch}.sea a{color:#fff}
+.scene{width:100%;aspect-ratio:1600/470;min-height:230px;object-fit:cover;object-position:87% 100%}@media(min-width:1100px){.scene{margin-top:-130px}}
+.sea{background:var(--sea);color:#fff}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:34px}
 figure{margin:0}
-.shots img{border-radius:clamp(10px,2vw,24px);border:clamp(3px,.7vw,8px) solid #071a2a;width:100%}
+.shots img{border-radius:clamp(10px,2vw,24px);border:clamp(3px,.7vw,8px) solid #0c1a2b;width:100%}
 figcaption{margin-top:12px;font-size:16px;line-height:1.4}
-.lead{margin-top:14px;color:#d9ecf6}
+.lead{margin-top:14px;color:#f2e6c9}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:0}
-.page .shots img{border-color:#0b2b47}.page figcaption,.page .split p{color:var(--soft)}
+.page .shots img{border-color:#17324d}.page figcaption,.page .split p{color:var(--soft)}
 .deep .shots img{border-radius:clamp(10px,2vw,24px)}
 .page .split h2+p{margin-top:16px}.page .split p+p{margin-top:14px}
 .wide{margin-bottom:clamp(36px,5vw,64px)}
-.note{margin-top:22px;font-size:15px;color:#d9ecf6}
+.note{margin-top:22px;font-size:15px;color:#f2e6c9}
 .do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 44px;margin-top:32px}
 .do p{margin-top:8px;color:var(--soft)}
-.deep{background:var(--deep);color:#f6fbfe}
+.deep{background:var(--deep);color:#fff}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 64px;align-items:center}
-.deep p{color:#d9ecf6;max-width:60ch}.deep p+p{margin-top:14px}.deep h2+p{margin-top:16px}.deep a{color:#8ccbf0}
+.deep p{color:#f2e6c9;max-width:60ch}.deep p+p{margin-top:14px}.deep h2+p{margin-top:16px}.deep a{color:#a9cbf4}
 .deep img{border-radius:12px;width:100%}
 .policy{max-width:70ch}
 .policy>*+*{margin-top:14px}.policy h3{margin-top:32px}
 .policy ul{padding-left:1.2em}.policy li+li{margin-top:10px}
-footer{background:var(--deep);color:#d9ecf6;border-top:6px solid var(--track);font-size:15px}
-footer a{color:#8ccbf0}footer p+p{margin-top:10px}
+footer{background:var(--deep);color:#f2e6c9;border-top:6px solid var(--track);font-size:15px}
+footer a{color:#a9cbf4}footer p+p{margin-top:10px}
 @media(max-width:560px){.shots:not(.pair){grid-template-columns:1fr;max-width:300px;margin-inline:auto;gap:36px}.hero nav b{flex-basis:100%}}
 </style>
 <script type="application/ld+json">
@@ -127,16 +128,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p class="promise">We collect none of your data. <a href="#your-data">See how that works</a></p>
 <p class="when">For Android 10 and later. Coming to Google Play.</p>
 </div>
-<svg viewBox="0 170 1600 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
-<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="500"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
-<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
-<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="960" cy="330" r="140"/><ellipse cx="960" cy="330" rx="72" ry="140"/><path d="M960 190V470M820 330H1100M839 260H1081M839 400H1081"/></g>
-<path d="M0 372C130 345 270 345 400 372S670 399 800 372 1070 345 1200 372 1470 399 1600 372V560H0Z" fill="#1b6f9a"/>
-<path transform="translate(755 118) scale(.4)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
-<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420V560H0Z" fill="url(#w)"/>
-<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420" fill="none" stroke="#ff9838" stroke-width="14"/>
-<g fill="#ff9838" stroke="#f6fbfe" stroke-width="6"><circle cx="200" cy="420" r="18"/><circle cx="600" cy="420" r="18"/><circle cx="800" cy="420" r="18"/><circle cx="1200" cy="420" r="18"/><circle cx="1400" cy="420" r="18"/></g>
-</svg>
+<img class="scene" src="whale.svg" width="1600" height="470" fetchpriority="high" alt="A humpback whale under the waves, with its back and two sails above them">
 </header>
 
 <main id="main" tabindex="-1">
