@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>SeaTransect: offline GPS logger and waypoint guide for Android</title>
-<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Deep blue poster with a white whale tail and an orange track line. Also known as: app landing page, product page, privacy policy.">
+<meta name="claude:search" content="Website for SeaTransect, an offline GPS logger and waypoint guide on Android for kayaks, boats and other watercraft, and for marine scientists and engineers. Describes what the app does, its charts, route planner, tide predictions, route alarms and exports, shows screenshots, and holds the privacy policy. Cream and teal poster with a humpback whale that carries two sails. Also known as: app landing page, product page, privacy policy.">
 <meta name="description" content="An offline GPS logger and waypoint guide for Android, with route planning and tide predictions, for boaters, paddlers, marine scientists and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b2b47">
+<meta name="theme-color" content="#f2e6c9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a2b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,55 +25,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081c2e);--ink:light-dark(#0b2438,#e6f1f8);--soft:light-dark(#3f5a6b,#a9c3d3);--rule:light-dark(#c9dae4,#23445c);--link:light-dark(#0b5a85,#8ccbf0);--sea:#1d7dab;--deep:#0b2b47;--track:#ff9838}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ea,#0c1a2b);--ink:light-dark(#17324d,#f2e6c9);--soft:light-dark(#46586a,#c3c0b4);--rule:light-dark(#ddd0b0,#2c4560);--link:light-dark(#1d5196,#a9cbf4);--sky:light-dark(#f2e6c9,#0c1a2b);--sea:#1f5e63;--deep:#17324d;--track:#e3a13b;--focus:light-dark(#1d5196,#e3a13b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
-.skip{position:absolute;left:16px;top:-80px;z-index:2;background:#fff;color:#0b2b47;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}.skip:focus{top:0}main:focus{outline:none}
-a:focus-visible{outline:3px solid var(--track);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-80px;z-index:2;background:#fff;color:#17324d;padding:12px 18px;border-radius:0 0 8px 8px;font-weight:600}.skip:focus{top:0}main:focus{outline:none}
+a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}.sea,.deep,footer{--focus:#e3a13b}
 h1,h2,h3,p,ul,dl{margin:0}
 h1{font-size:clamp(40px,7vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:800;text-wrap:balance}
 h3{font-size:20px;line-height:1.25;font-weight:800}
 .band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
 .in{max-width:1160px;margin:auto}
-.hero{position:relative;background:linear-gradient(#0b2b47,#176a93);color:#f6fbfe;overflow:hidden}
+.hero{position:relative;background:var(--sky);color:var(--ink);overflow:hidden}
 .hero nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px)}
 .hero nav b{font-size:19px;margin-right:auto}
-.hero nav a{color:#f6fbfe;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.hero nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .hero nav a:hover{text-decoration:underline}
 .hero .copy{position:relative;z-index:1;max-width:1160px;margin:auto;padding:clamp(20px,5vw,64px) 0 0;width:min(1160px,90vw)}
-.hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px;color:#d9ecf6}
-.hero .when{font-size:17px;font-weight:600;color:#fff;margin-top:22px}
-.hero .promise{color:#fff;font-weight:600}.hero .promise a{color:#fff}
-.sea .do p{color:#e4f1f8}.sea .more{margin-top:34px;max-width:68ch}.sea a{color:#fff}
-.hero svg{display:block;width:100%;height:auto;aspect-ratio:1600/330;min-height:170px;margin-top:-10px}
-.sea{background:var(--sea);background:#15618a;color:#fff}
+.hero p{font-size:20px;line-height:1.45;max-width:27em;margin-top:18px}
+.hero .when{font-size:17px;font-weight:600;margin-top:22px}
+.hero .promise{font-weight:600}
+.sea .do p{color:#f2e6c9}.sea .more{margin-top:34px;max-width:68ch}.sea a{color:#fff}
+.scene{width:100%;aspect-ratio:1600/470;min-height:230px;object-fit:cover;object-position:75% 100%}@media(min-width:1100px){.scene{margin-top:-130px}}
+.sea{background:var(--sea);color:#fff}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:34px}
 figure{margin:0}
-.shots img{border-radius:clamp(10px,2vw,24px);border:clamp(3px,.7vw,8px) solid #071a2a;width:100%}
+.shots img{border-radius:clamp(10px,2vw,24px);border:clamp(3px,.7vw,8px) solid #0c1a2b;width:100%}
 figcaption{margin-top:12px;font-size:16px;line-height:1.4}
-.lead{margin-top:14px;color:#d9ecf6}
+.lead{margin-top:14px;color:#f2e6c9}
 .pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:0}
-.page .shots img{border-color:#0b2b47}.page figcaption,.page .split p{color:var(--soft)}
+.page .shots img{border-color:#17324d}.page figcaption,.page .split p{color:var(--soft)}
 .deep .shots img{border-radius:clamp(10px,2vw,24px)}
 .page .split h2+p{margin-top:16px}.page .split p+p{margin-top:14px}
 .wide{margin-bottom:clamp(36px,5vw,64px)}
-.note{margin-top:22px;font-size:15px;color:#d9ecf6}
+.note{margin-top:22px;font-size:15px;color:#f2e6c9}
 .do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 44px;margin-top:32px}
 .do p{margin-top:8px;color:var(--soft)}
-.deep{background:var(--deep);color:#f6fbfe}
+.deep{background:var(--deep);color:#fff}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 64px;align-items:center}
-.deep p{color:#d9ecf6;max-width:60ch}.deep p+p{margin-top:14px}.deep h2+p{margin-top:16px}.deep a{color:#8ccbf0}
+.deep p{color:#f2e6c9;max-width:60ch}.deep p+p{margin-top:14px}.deep h2+p{margin-top:16px}.deep a{color:#a9cbf4}
 .deep img{border-radius:12px;width:100%}
 .policy{max-width:70ch}
 .policy>*+*{margin-top:14px}.policy h3{margin-top:32px}
 .policy ul{padding-left:1.2em}.policy li+li{margin-top:10px}
-footer{background:var(--deep);color:#d9ecf6;border-top:6px solid var(--track);font-size:15px}
-footer a{color:#8ccbf0}footer p+p{margin-top:10px}
+footer{background:var(--deep);color:#f2e6c9;border-top:6px solid var(--track);font-size:15px}
+footer a{color:#a9cbf4}footer p+p{margin-top:10px}
 @media(max-width:560px){.shots:not(.pair){grid-template-columns:1fr;max-width:300px;margin-inline:auto;gap:36px}.hero nav b{flex-basis:100%}}
 </style>
 <script type="application/ld+json">
@@ -127,26 +128,17 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <p class="promise">We collect none of your data. <a href="#your-data">See how that works</a></p>
 <p class="when">For Android 10 and later. Coming to Google Play.</p>
 </div>
-<svg viewBox="0 170 1600 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A whale's tail rising from the sea, with a survey track along the waterline">
-<defs><linearGradient id="w" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="500"><stop offset="0" stop-color="#2389b8"/><stop offset="1" stop-color="#15618a"/></linearGradient>
-<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ee"/></linearGradient></defs>
-<g fill="none" stroke="#8fc4e0" stroke-width="3" opacity=".3"><circle cx="960" cy="330" r="140"/><ellipse cx="960" cy="330" rx="72" ry="140"/><path d="M960 190V470M820 330H1100M839 260H1081M839 400H1081"/></g>
-<path d="M0 372C130 345 270 345 400 372S670 399 800 372 1070 345 1200 372 1470 399 1600 372V560H0Z" fill="#1b6f9a"/>
-<path transform="translate(755 118) scale(.4)" d="M512 330C545 262 650 214 846 206 806 318 716 396 618 438 574 462 560 560 580 860H444C464 560 450 462 406 438 308 396 218 318 178 206 374 214 479 262 512 330Z" fill="url(#t)"/>
-<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420V560H0Z" fill="url(#w)"/>
-<path d="M0 420C67 399 133 399 200 420S333 441 400 420 533 399 600 420 733 441 800 420 933 399 1000 420 1133 441 1200 420 1333 399 1400 420 1533 441 1600 420" fill="none" stroke="#ff9838" stroke-width="14"/>
-<g fill="#ff9838" stroke="#f6fbfe" stroke-width="6"><circle cx="200" cy="420" r="18"/><circle cx="600" cy="420" r="18"/><circle cx="800" cy="420" r="18"/><circle cx="1200" cy="420" r="18"/><circle cx="1400" cy="420" r="18"/></g>
-</svg>
+<img class="scene" src="whale.svg#track" width="1600" height="470" fetchpriority="high" alt="A humpback whale under the waves, with its back and two sails above them, and a track with waypoints behind it">
 </header>
 
 <main id="main" tabindex="-1">
 <section class="band sea"><div class="in">
-<h2>Open it, and recording starts</h2>
-<p class="lead">Prefer to start each survey yourself? Turn automatic recording off.</p>
+<h2>Tap Start, and your track is logged</h2>
+<p class="lead">Would you rather not have to think of it? Recording can also start by itself when you open the app.</p>
 <div class="shots">
-<figure><img src="logging.jpg" srcset="img/logging-480.webp 480w, img/logging-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="Main screen with a NOAA chart of San Francisco Bay, a curved survey track in orange with two waypoint flags, Drifter 1 out and Harbor porpoise, the vessel arrow pointing along its course, and a green On effort button" width="720" height="1441" loading="lazy"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Tap the flag to mark a sighting or a station where you are.</figcaption></figure>
-<figure><img src="navigate.jpg" srcset="img/navigate-480.webp 480w, img/navigate-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. A card at the top gives bearing 049 degrees, 0.15 nautical miles, 2 minutes, says the line is 47 meters to the left, and gives 0.82 nautical miles left for the trip with arrival at 12:45 PST" width="720" height="1441" loading="lazy"><figcaption>Follow a route. The card gives bearing, distance, time to go, which way the line is, and when the trip ends.</figcaption></figure>
-<figure><img src="past-track.jpg" srcset="img/past-track-480.webp 480w, img/past-track-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A past transect drawn in purple beside the current one in orange, with a My position button to return to the vessel" width="720" height="1441" loading="lazy"><figcaption>Show a past track on the map, or follow the same line again.</figcaption></figure>
+<figure><img src="logging.jpg" srcset="img/logging-480.webp 480w, img/logging-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="Main screen with a NOAA chart of San Francisco Bay, a curved survey track in orange with two waypoint flags, Drifter 1 out and Harbor porpoise, and the vessel's arrow. Speed, course and recording time are at the top, and the buttons More, On effort, Stop, Navigate and Waypoint at the bottom" width="720" height="1441" loading="lazy"><figcaption>Your track is logged from the first good GPS position, also with the screen off. Tap Waypoint to mark a sighting or a station where you are.</figcaption></figure>
+<figure><img src="navigate.jpg" srcset="img/navigate-480.webp 480w, img/navigate-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A kayak following a route from Sausalito to Ayala Cove through Raccoon Strait. The top of the screen says to turn 8 degrees left to 049 degrees, gives 0.15 nautical miles and 2 minutes to Raccoon Strait, and says that the line is 47 meters to the left" width="720" height="1441" loading="lazy"><figcaption>Follow a route. The top of the screen gives the bearing, which way to turn, the distance, the time to go and how far off the line you are.</figcaption></figure>
+<figure><img src="past-track.jpg" srcset="img/past-track-480.webp 480w, img/past-track-720.webp 720w" sizes="(max-width:560px) 300px, (max-width:1290px) 29vw, 363px" alt="A past transect drawn in purple beside the current one in orange, with buttons to make a route from it or hide it" width="720" height="1441" loading="lazy"><figcaption>Show a past track on the map, or make a route from it to go along the same line again.</figcaption></figure>
 </div>
 <p class="note">All screenshots on this page show a simulated vessel.</p>
 </div></section>
@@ -155,19 +147,19 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <h2>For finding your way, and for the record</h2>
 <div class="do">
 <div><h3>Kayaks, boats and other watercraft</h3><p>Type a position or import waypoints and tracks. See bearing, distance, time to go and how far you are off the line, in knots and nautical miles. An arrow points to the next waypoint, and turns with the map.</p></div>
-<div><h3>Marine science and engineering</h3><p>One switch marks on and off effort for wildlife transects and other line surveys. Off-effort track is kept but left out of effort totals, and so are GPS gaps longer than 2 minutes (more at long logging intervals).</p></div>
+<div><h3>Marine science and engineering</h3><p>Turn on effort tracking in Settings, and one switch marks on and off effort for wildlife transects and other line surveys. Off-effort track is kept but left out of effort totals, and so are GPS gaps longer than 2 minutes (more at long logging intervals).</p></div>
 <div><h3>Long days on the water</h3><p>Logs a position every 1 to 120 seconds, also with the screen off. Some phones pause their GPS to save power, so keep the phone charging if you can. If you allow notifications, it shows an alert when positions stop being saved.</p></div>
 <div><h3>Data ready to use</h3><p>Exports CSV, GPX and GeoJSON with UTC times for chartplotters, spreadsheets and GIS, plus a summary of time and distance.</p></div>
-<div><h3>A map that follows you</h3><p>Tap the compass to choose north up or course up. Move the map to look ahead, then tap My position to follow your vessel again.</p></div>
-<div><h3>Waypoints in your own colors</h3><p>Tap the flag while recording to mark where you are, or press and hold anywhere on the map. Give it a name, notes and one of seven colors, and steer back to it later.</p></div>
-<div><h3>Room for large text</h3><p>If you set large text in Android, the steering figures take the full width of their card and run on to a second line.</p></div>
+<div><h3>A map that follows you</h3><p>Tap the compass to choose north up or course up. Move the map to look ahead, then tap the button at the bottom of the strip on the map to follow your vessel again.</p></div>
+<div><h3>Waypoints in your own colors</h3><p>Tap Waypoint to mark where you are, or press and hold anywhere on the map. Give it a name, notes and one of seven colors, and steer back to it later.</p></div>
+<div><h3>Room for large text</h3><p>If you set large text in Android, the figures and pages make room for it, and the steering figures stay in view.</p></div>
 <div><h3>Closes when you close it</h3><p>Press Home or lock the screen and the survey keeps recording. Swipe SeaTransect away from your recent apps and it saves the survey and stops completely, so nothing runs unseen.</p></div>
 <div><h3>Your choice of GPS</h3><p>Use the device's own GPS, or a Bluetooth receiver that sends NMEA text (not yet tested with a separate receiver). An Android phone can also send its position over Bluetooth to SeaTransect on an iPad without GPS. The iPad version is still in testing and has fewer features. It has no alarms, route planner, tides or land detail.</p></div>
 </div>
 </div></section>
 
 <section class="band deep" id="charts"><div class="in">
-<img class="wide" src="tablet.jpg" srcset="img/tablet-800.webp 800w, img/tablet-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, and a panel with speed, course, position and the effort switch" width="1600" height="1000" loading="lazy">
+<img class="wide" src="tablet.jpg" srcset="img/tablet-800.webp 800w, img/tablet-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="SeaTransect on a tablet, with a NOAA chart of central San Francisco Bay, a survey track in orange with two waypoint flags, speed, course and position at the top right, and the buttons at the bottom right" width="1600" height="1000" loading="lazy">
 <div class="split">
 <div>
 <h2>Charts that work without a connection</h2>
@@ -185,20 +177,20 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <section class="band page" id="planning"><div class="in split">
 <div>
 <h2>Plan the route and check the tide</h2>
-<p>Tap the map to plan a route, or add saved waypoints. Move, reorder or reverse the points, and undo any step. See the distance, and the time at a speed you choose. Save the route to change later, or export it as GPX.</p>
-<p>As you follow a route, the card shows the distance left and arrival time. Held sideways, the figures sit beside the map.</p>
+<p>Tap the map to plan a route, or add saved waypoints. Move, reorder or reverse the points, and undo any step. See the distance of the whole route and of each leg. Save the route to change later, export it, or send it to someone as a link.</p>
+<p>As you follow a route, its page shows the distance left and the arrival time at your own speed. Held sideways, the chart stays clear beside the figures.</p>
 <p><strong>Routes are not checked for land, shallow water or other hazards.</strong> Check each leg on an official chart.</p>
 <p>See tide times and heights to the end of 2050 at more than 5,000 stations, most in the United States. No connection needed.</p>
 <p><strong>Tides are predictions, not official tables, and not for navigation.</strong> Wind, air pressure and rivers can change the height by a meter or more, and the times too. Tidal currents are not included.</p>
 </div>
 <div class="shots pair">
-<figure><img src="route-planner.jpg" srcset="img/route-planner-480.webp 480w, img/route-planner-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="A route of five points from Sausalito to Ayala Cove being planned on the chart. A card gives 1.97 nautical miles, and 34 minutes at 3.5 knots" width="720" height="1441" loading="lazy"><figcaption>Tap the map to add a point, or + to add one between.</figcaption></figure>
-<figure><img src="tides.jpg" srcset="img/tides-480.webp 480w, img/tides-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="The Tides page for Angel Island in San Francisco Bay: now 1.9 feet and falling, a curve of the day, and the times and heights of two high and two low tides" width="720" height="1441" loading="lazy"><figcaption>Tides for one day at a nearby station.</figcaption></figure>
+<figure><img src="route-planner.jpg" srcset="img/route-planner-480.webp 480w, img/route-planner-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="A route of five points from Sausalito to Ayala Cove being planned on the chart. The top of the screen gives 5 points and 1.97 nautical miles" width="720" height="1441" loading="lazy"><figcaption>Tap the map to add a point, or + to add one between.</figcaption></figure>
+<figure><img src="tides.jpg" srcset="img/tides-480.webp 480w, img/tides-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="The Tides page for Angel Island in San Francisco Bay: now 0.9 feet and falling, low tide in 1 hour 16 minutes, and a curve of the day with the times and heights of high and low tides" width="720" height="1441" loading="lazy"><figcaption>Tides for one day at a nearby station.</figcaption></figure>
 </div>
 </div></section>
 
 <section class="band deep" id="alarms"><div class="in">
-<img class="wide" src="sideways.jpg" srcset="img/sideways-800.webp 800w, img/sideways-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="A phone held sideways, following a route to Ayala Cove with the course up. The map fills the screen, and a column at the right gives speed 3.7 knots, course 056 degrees, bearing 049 degrees and 0.15 nautical miles to the next waypoint, with the effort switch and Stop below" width="1600" height="720" loading="lazy">
+<img class="wide" src="sideways.jpg" srcset="img/sideways-800.webp 800w, img/sideways-1600.webp 1600w" sizes="(max-width:1290px) 90vw, 1160px" alt="A phone held sideways, following a route to Ayala Cove with the course up. The map fills the screen. At the top right are the bearing 049 degrees, course 056 degrees, speed 3.7 knots and 0.15 nautical miles to the next waypoint, with the buttons at the bottom right" width="1600" height="720" loading="lazy">
 <h2>Alarms on a route</h2>
 <div class="do">
 <div><h3>Waypoint reached</h3><p>Sounds when you reach a waypoint, or pass it a little to one side.</p></div>
@@ -214,7 +206,7 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <h2>Every survey, ready to use again</h2>
 <p>Rename your tracks, star the ones you need, and export one, several or all of them at once.</p>
 <p>Open a survey to see its distance, average and top speed, moving and stopped time, and best times over set distances. Switch between knots, km/h and mph.</p>
-<p>Choose Follow this track to run the same line again.</p>
+<p>Choose Make route to run the same line again, or to go back the way you came.</p>
 </div>
 <div class="shots pair">
 <figure><img src="surveys.jpg" srcset="img/surveys-480.webp 480w, img/surveys-720.webp 720w" sizes="(max-width:680px) 44vw, 292px" alt="The Tracks page, with a list of saved surveys, favorites at the top, and buttons to export all or select some" width="720" height="1441" loading="lazy"><figcaption>Saved surveys under Tracks, with favorites first.</figcaption></figure>
@@ -229,13 +221,13 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 <div><h3>No accounts, ads or analytics</h3><p>There is nothing to sign up for, and the app holds no advertising or usage tracking.</p></div>
 <div><h3>Your surveys are kept on your device</h3><p>They sit in the app's private storage, which other apps cannot read. You decide what to export, and to whom.</p></div>
 </div>
-<p class="more"><strong>What can leave your device:</strong> while online, the app asks NOAA, GEBCO and OpenFreeMap for charts and land detail of the area on your map, and you can turn that off. Exports go where you send them. Sharing GPS with an iPad is off until you turn it on. If Android backup is on, Google keeps a copy in your own account. The <a href="#privacy">privacy policy</a> has the details.</p>
+<p class="more"><strong>What can leave your device:</strong> while online, the app asks NOAA, GEBCO and OpenFreeMap for charts and land detail of the area on your map, and NOAA for the area you are heading for. You can turn both off. Exports go where you send them. Sharing GPS with an iPad is off until you turn it on. If Android backup is on, Google keeps a copy in your own account. The <a href="#privacy">privacy policy</a> has the details.</p>
 </div></section>
 
 <section class="band" id="privacy"><div class="in"><div class="policy">
 <h2>Privacy policy</h2>
 <p>Last updated: 22 December 2026. This policy covers the SeaTransect app for Android (org.seatransect.app). It is made by the developer named on the app's Google Play page. Contact: <a href="mailto:LogOfCortez@outlook.com">LogOfCortez@outlook.com</a>.</p>
-<p><strong>In short:</strong> your surveys and positions stay on your device unless you choose to send them. SeaTransect has no accounts, advertising or analytics. We receive no data from the app and sell none.</p>
+<p><strong>In short:</strong> your surveys and positions stay on your device unless you choose to send them. SeaTransect has no accounts, advertising or analytics. The app sends us nothing by itself, and we sell no data. We only receive a problem report if you choose to send us one.</p>
 <h3>What the app uses on your device</h3>
 <ul>
 <li><strong>Precise location</strong>, to record the track of a survey, show your position, guide you to waypoints and sound the alarms you use. With the app in the background or the screen off, it is used only while one of these is on:
@@ -247,16 +239,22 @@ footer a{color:#8ccbf0}footer p+p{margin-top:10px}
 A notification shows this if you allow notifications. Swiping the app away from your recent apps ends the survey and stops all location use.</li>
 <li><strong>Bluetooth</strong>, to connect to a GPS receiver you choose, or to share positions with an iPad if you turn that on.</li>
 <li><strong>What you type</strong>: survey, vessel and observer names, notes, waypoints and a default email address for exports.</li>
+<li><strong>What the app notes with each track</strong>: the model of your phone and its GPS, and the app's version. If you turn on the survey log, also the conditions and sightings you enter. This stays on your device.</li>
+<li><strong>Notes about problems</strong>: errors, crashes, how quick the app is, the battery level, and when the app was open, recording or without GPS. They are made without positions, tracks, waypoints, names or anything you typed. The times can show when you were out.</li>
 </ul>
 <h3>When data leaves your device</h3>
 <ul>
-<li><strong>Charts.</strong> While online, the app asks three public map services for the area shown on the map, which is often where you are. They are the General Bathymetric Chart of the Oceans (GEBCO), the US National Oceanic and Atmospheric Administration (NOAA) and <a href="https://openfreemap.org">OpenFreeMap</a>, which provides land detail from OpenStreetMap. Each request contains the map area and the app's name. As with any website, the service also sees your internet address. The requests are encrypted and contain no name, account or survey. How long those services keep them is up to them. You can stop this by turning off "Download charts while viewing" in Settings, under Offline charts. Saving an area for offline use also asks them for that area. Tide times are worked out on your device and ask no one.</li>
-<li><strong>Exports.</strong> When you export a survey, the file goes to the app or person you choose.</li>
+<li><strong>Charts.</strong> While online, the app asks three public map services for the area shown on the map, which is often where you are. They are the General Bathymetric Chart of the Oceans (GEBCO), the US National Oceanic and Atmospheric Administration (NOAA) and <a href="https://openfreemap.org">OpenFreeMap</a>, which provides land detail from OpenStreetMap. Each request contains the map area and the app's name. As with any website, the service also sees your internet address. The requests are encrypted and contain no name, account or survey. How long those services keep them is up to them. While you are under way with the map open, the app also asks NOAA for charts up to an hour ahead, along the route you follow or on your course. NOAA can see from this roughly where you are heading. The app does this on Wi-Fi, and on mobile data only if you switch that on. You can stop all of this by turning off "Download charts while viewing" in Settings, under Offline charts, or only the loading ahead by turning off "Download NOAA charts ahead of you". Saving an area, or the charts along a route, for offline use also asks the services you choose for that area. Tide times are worked out on your device and ask no one.</li>
+<li><strong>Exports.</strong> When you export a survey, the file goes to the app or person you choose. An exported track includes the details that the app notes with each track, and the name of a Bluetooth receiver if you used one. You can leave out names, notes and equipment when you export.</li>
 <li><strong>Share GPS with iPad.</strong> While you have this on, positions go over Bluetooth to a nearby device that you paired. It is off until you turn it on.</li>
+<li><strong>Problem reports.</strong> The app never sends its notes about problems by itself. Under Settings, Problem report, you can read a report in full, then email it to us, save it or share it. It holds those notes, your device's make and model, its Android version, and how the app is set. If you email it, we also see your email address and what you write. We use it only to find and fix the problem, and delete it if you ask.</li>
 <li><strong>Android backup.</strong> If backup is on in your Android settings, Google keeps a copy of your surveys, routes and settings in your own Google account, under Google's terms.</li>
+<li><strong>Shared positions, waypoints and routes.</strong> When you share one, it goes to the app or person you choose. A shared position includes its time, your speed and course, and your vessel's name if you have set one. The link opens a page of this website. The place is in a part of the link that browsers do not send to the website.</li>
+<li><strong>Backup files.</strong> When you save a backup, a file with your tracks, waypoints, routes and settings goes where you choose to save it, such as Google Drive.</li>
+<li><strong>Google Play reviews.</strong> The app may now and then ask Google Play to show its review card. A rating or review that you give goes to Google, under Google's terms.</li>
 </ul>
 <h3>Keeping and deleting data</h3>
-<p>Surveys stay on the device until you delete them. Delete one under Tracks. The app also keeps a private copy of files you export, and clears copies older than a week when you next export. Waypoints and routes also stay until you delete them. You can delete everything on the device by uninstalling the app. Copies in your Android backup are managed in your Google account, and exported files are wherever you sent them. We hold no copy, so there is nothing for us to delete.</p>
+<p>Surveys stay on the device until you delete them. Delete one under Tracks. The app also keeps a private copy of files you export, and clears copies older than a week when you next export. Waypoints and routes also stay until you delete them. Notes about problems are deleted after 30 days, or at once under Settings, Problem report. They are not part of your Android backup. You can delete everything on the device by uninstalling the app. Copies in your Android backup are managed in your Google account, and exported files are wherever you sent them. We hold no copy of any of these. If you sent us a problem report, write to us to have it deleted.</p>
 <h3>Security</h3>
 <p>Surveys are kept in the app's private storage, which other apps cannot read. Receiving shared positions over Bluetooth requires pairing.</p>
 <h3>Children</h3>
